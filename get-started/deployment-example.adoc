@@ -1,0 +1,32 @@
+---
+sidebar: sidebar 
+permalink: get-started/deployment-example.html 
+keywords: novus, novus deployment, deployment example 
+summary: Ein Novus Storage-System kann abhängig von Ihren Performance- und Kapazitätsanforderungen in mehreren verschiedenen Konfigurationen implementiert werden. Im Folgenden ein einfaches Deployment-Beispiel. 
+---
+= Beispiel für ein Novus Storage-System Deployment
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Ein Novus Storage-System kann je nach Ihren Performance- und Kapazitätsanforderungen in verschiedenen Konfigurationen bereitgestellt werden. Hier ist ein einfaches Beispiel anhand von zwei Abbildungen.
+
+
+
+[[storage-cluster-connectivity]]
+== Storage-Cluster-Konnektivität
+
+Die folgende Abbildung veranschaulicht die typische Netzwerkverbindung des Storage-Systems, die für ein Novus Deployment erforderlich ist.
+
+image:novus-deploy1.png["Novus Deployment 1"]
+
+
+
+[[high-performance-storage-hps-network-architecture]]
+== Netzwerkarchitektur für High Performance Storage (HPS)
+
+Deployments mit 1024 GPUs erfordern insgesamt drei AFF A90 für NetApp Novus Storage-Systeme und drei Novus Data Director (NDD) Server, um die standardmäßigen Performance-Anforderungen für GPUs der aktuellen Generation zu erfüllen. Die folgende Abbildung veranschaulicht diese Konfiguration zusammen mit der zugehörigen HPS Netzwerkarchitektur für ein System dieser Größe.
+
+image:novus-deploy2.png["Novus Deployment 2"]

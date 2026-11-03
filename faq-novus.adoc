@@ -1,0 +1,50 @@
+---
+sidebar: sidebar 
+permalink: faq-novus.html 
+keywords: novus, novus system, faq, frequently asked questions 
+summary: 'Diese Liste mit häufig gestellten Fragen (FAQ) beantwortet Ihre Fragen zu Ihrem Novus Storage-System. Sie enthält außerdem Konzepte und Fachbegriffe, die Ihnen bei der detaillierteren Erkundung des Produkts hilfreich sein können.' 
+---
+= Häufig gestellte Fragen zu Novus Storage-Systemen
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Diese Liste mit häufig gestellten Fragen (FAQ) beantwortet Ihre Fragen zu Ihrem Novus Storage-System. Sie enthält außerdem Konzepte und Fachbegriffe, die Ihnen bei der detaillierteren Erkundung des Produkts hilfreich sein können.
+
+.Welche Protokolle unterstützt NetApp Novus?
+Novus unterstützt die folgenden Protokolle:
+
+* pNFS mit NFS v4.2 (erforderlich für das flexible Dateilayout von pNFS)
+* NFS über RDMA
+* NVIDIA GPUDirect
+
+
+.Unterstützt Novus das flexible Dateilayout von pNFS?
+Ja, das flexible Dateilayout von pNFS wird unterstützt. Für das flexible Dateilayout mit breitem Striping benötigen Sie einen NFS-Client in einer unterstützten Linux-Distribution. Stand Oktober 2026 unterstützt nur der mit Ubuntu 26.04 bereitgestellte NFS-Client breites Striping.
+
+.Benötigt Novus einen benutzerdefinierten Dateisystem-Client?
+Nein. Novus funktioniert mit standardmäßigen NFS-Clients.
+
+.Ist Novus mandantenfähig?
+Ja: Novus bietet sichere Mandantenfähigkeit durch:
+
+* Namespace-Isolierung auf Metadatenebene
+* Netzwerkisolation durch Subnetz/VLAN
+* Knotenpools: dedizierter Novus Data Director, Namespace und KVS
+* Identitätsanbieter- und Verschlüsselungsschlüsselverwaltung pro Mandant
+* Dedizierte Datenserver für Mandanten
+
+
+.Wie hoch ist die maximale Storage-Kapazität eines Novus Clusters?
+Die erste Version von Novus unterstützt bis zu 600 AFF A90 HA-Paare (Systeme). Das gesamte Storage-Limit eines Clusters hängt von der Größe der verwendeten Laufwerke ab.
+
+.Wie werden Metadaten über die Novus Data Directors hinweg partitioniert und geschützt?
+Die Metadaten werden auf Knotengruppen verteilt und innerhalb jeder Knotengruppe dreifach repliziert. Eine Knotengruppe besteht aus drei Data Directors, weshalb die Metadatenebene immer in Dreierschritten erweitert wird. Die Verteilung erfolgt nach Schlüsselbereichen, beispielsweise enthält eine Knotengruppe die Schlüssel A bis N und eine andere die Schlüssel M bis Z, sodass die Metadatentabellen beim Hinzufügen von Knotengruppen auf die größere Gesamtmenge partitioniert werden.
+
+.Kann ein vorhandener ONTAP AFF A90 Cluster umgewidmet und für Novus verwendet werden?
+Nein. Vorhandene ONTAP Controller können nicht für ein Novus Deployment umfunktioniert oder aufgerüstet werden. Für NetApp Novus ist ein neues AFF A90 erforderlich.

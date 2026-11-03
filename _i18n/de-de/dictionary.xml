@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<blocks>
+  <block id="0cfc0df31483f98b0c522ea552176434" category="summary">Diese Liste mit häufig gestellten Fragen (FAQ) beantwortet Ihre Fragen zu Ihrem Novus Storage-System. Sie enthält außerdem Konzepte und Fachbegriffe, die Ihnen bei der detaillierteren Erkundung des Produkts hilfreich sein können.</block>
+  <block id="32ec884504c435e0e52ff73dc41e50c9" category="doc">Häufig gestellte Fragen zu Novus Storage-Systemen</block>
+  <block id="f23592cfe157925dc8982e3f7697d68a" category="paragraph-title">Welche Protokolle unterstützt NetApp Novus?</block>
+  <block id="c99c8844776a3f728f10c4ff862fec99" category="paragraph">Novus unterstützt die folgenden Protokolle:</block>
+  <block id="670181787cd4f84290dbf71e55ed0d32" category="list-text">pNFS mit NFS v4.2 (erforderlich für das flexible Dateilayout von pNFS)</block>
+  <block id="3f91a2c4d8ba66304e817a6c1c8d8086" category="list-text">NFS über RDMA</block>
+  <block id="a4cf6d511a4b9e5f03a1ce0e60ec26a9" category="list-text">NVIDIA GPUDirect</block>
+  <block id="4051c2ab9f38c1f847cebe04cd34176e" category="paragraph-title">Unterstützt Novus das flexible Dateilayout von pNFS?</block>
+  <block id="6f6de87f758984d4d08925c6289fa983" category="paragraph">Ja, das flexible Dateilayout von pNFS wird unterstützt. Für das flexible Dateilayout mit breitem Striping benötigen Sie einen NFS-Client in einer unterstützten Linux-Distribution. Stand Oktober 2026 unterstützt nur der mit Ubuntu 26.04 bereitgestellte NFS-Client breites Striping.</block>
+  <block id="f4486b27b5e351620bc976902fb3eee1" category="paragraph-title">Benötigt Novus einen benutzerdefinierten Dateisystem-Client?</block>
+  <block id="b55ddf3070e6aee507d4a6a0255796f8" category="paragraph">Nein. Novus funktioniert mit standardmäßigen NFS-Clients.</block>
+  <block id="25c51cabb1f47ae72c3339204d569970" category="paragraph-title">Ist Novus mandantenfähig?</block>
+  <block id="fffe10d716263a47a522f96ac514d6d8" category="paragraph">Ja: Novus bietet sichere Mandantenfähigkeit durch:</block>
+  <block id="b0b170682a0c504c4acf4028b208ce51" category="list-text">Namespace-Isolierung auf Metadatenebene</block>
+  <block id="0e9704b02270e0333667fa7006c2958f" category="list-text">Netzwerkisolation durch Subnetz/VLAN</block>
+  <block id="25fdaad3da4c767cd425b32cb001c636" category="list-text">Knotenpools: dedizierter Novus Data Director, Namespace und KVS</block>
+  <block id="e80fdbeed6434a55cbf57b9e1b0c298e" category="list-text">Identitätsanbieter- und Verschlüsselungsschlüsselverwaltung pro Mandant</block>
+  <block id="ff81abac1f3b6718072116e5cff90a4b" category="list-text">Dedizierte Datenserver für Mandanten</block>
+  <block id="233798820adbeaf0195dbaceeeb6d29a" category="paragraph-title">Wie hoch ist die maximale Storage-Kapazität eines Novus Clusters?</block>
+  <block id="6ff051e4bbb7af6eb5ea37f6d246a729" category="paragraph">Die erste Version von Novus unterstützt bis zu 600 AFF A90 HA-Paare (Systeme). Das gesamte Storage-Limit eines Clusters hängt von der Größe der verwendeten Laufwerke ab.</block>
+  <block id="4a18895b0107bfce7384fff1ad977c03" category="paragraph-title">Wie werden Metadaten über die Novus Data Directors hinweg partitioniert und geschützt?</block>
+  <block id="8a6609496f78e11d36cd0e77a703e0fb" category="paragraph">Die Metadaten werden auf Knotengruppen verteilt und innerhalb jeder Knotengruppe dreifach repliziert. Eine Knotengruppe besteht aus drei Data Directors, weshalb die Metadatenebene immer in Dreierschritten erweitert wird. Die Verteilung erfolgt nach Schlüsselbereichen, beispielsweise enthält eine Knotengruppe die Schlüssel A bis N und eine andere die Schlüssel M bis Z, sodass die Metadatentabellen beim Hinzufügen von Knotengruppen auf die größere Gesamtmenge partitioniert werden.</block>
+  <block id="f8bceaee291b9ec78ca55a2641d76b9d" category="paragraph-title">Kann ein vorhandener ONTAP AFF A90 Cluster umgewidmet und für Novus verwendet werden?</block>
+  <block id="097d0248cd331de8062669401368ed87" category="paragraph">Nein. Vorhandene ONTAP Controller können nicht für ein Novus Deployment umfunktioniert oder aufgerüstet werden. Für NetApp Novus ist ein neues AFF A90 erforderlich.</block>
+  <block id="2669b9f89cb83040a074375a68bdf64b" category="summary">Ein Novus Storage-System kann abhängig von Ihren Performance- und Kapazitätsanforderungen in mehreren verschiedenen Konfigurationen implementiert werden. Im Folgenden ein einfaches Deployment-Beispiel.</block>
+  <block id="73035894d61f113f345567102bfc18b0" category="doc">Beispiel für ein Novus Storage-System Deployment</block>
+  <block id="5ba1abc9e3c80faee7087878221b6b1b" category="paragraph">Ein Novus Storage-System kann je nach Ihren Performance- und Kapazitätsanforderungen in verschiedenen Konfigurationen bereitgestellt werden. Hier ist ein einfaches Beispiel anhand von zwei Abbildungen.</block>
+  <block id="4cc4075604529a747e3dfdfb88328789" category="section-title">Storage-Cluster-Konnektivität</block>
+  <block id="55e90b5559b8c82d92e8c26030f37095" category="paragraph">Die folgende Abbildung veranschaulicht die typische Netzwerkverbindung des Storage-Systems, die für ein Novus Deployment erforderlich ist.</block>
+  <block id="992248864426ba7b9185d34a6637ae2e" category="inline-image-macro">Novus Deployment 1</block>
+  <block id="9760133cf6b0a9e315c42b3790586fd7" category="paragraph"><block ref="9760133cf6b0a9e315c42b3790586fd7" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="c2125589d390394e242469a75e76850e" category="section-title">Netzwerkarchitektur für High Performance Storage (HPS)</block>
+  <block id="7bf83157515ebed19ee6f28eaec78ced" category="paragraph">Deployments mit 1024 GPUs erfordern insgesamt drei AFF A90 für NetApp Novus Storage-Systeme und drei Novus Data Director (NDD) Server, um die standardmäßigen Performance-Anforderungen für GPUs der aktuellen Generation zu erfüllen. Die folgende Abbildung veranschaulicht diese Konfiguration zusammen mit der zugehörigen HPS Netzwerkarchitektur für ein System dieser Größe.</block>
+  <block id="8997a29a6b890194fcf5f05fbaff590a" category="inline-image-macro">Novus Deployment 2</block>
+  <block id="069844d5e0546fac6ef6bb5af6493831" category="paragraph"><block ref="069844d5e0546fac6ef6bb5af6493831" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="a084a68e59454f6f722f19c9fceacd65" category="summary">NetApp Novus ist ein leistungsstarkes neues Storage-System, das für die Anforderungen von KI in sehr großem Maßstab entwickelt wurde. Es erweitert die Erfahrung von NetApp im Bereich Enterprise Storage auf die extrem leistungsstarke Infrastruktur, die für Training und Inferenz benötigt wird. Das Verständnis seiner Verwaltungsstruktur und Konfigurationsoptionen ist entscheidend für effektives Management und optimale Performance.</block>
+  <block id="84e390f3d8c550024430346187897ee5" category="doc">Informationen zu Novus Storage-Systemen</block>
+  <block id="1dc296778ef9129dd622258befb38f28" category="paragraph">NetApp Novus ist ein leistungsstarkes Storage-System, das für die Anforderungen von KI in sehr großem Maßstab entwickelt wurde. Es erweitert die Erfahrung von NetApp im Enterprise Storage auf die extrem leistungsstarke Infrastruktur, die für Training und Inferenz erforderlich ist. Das Verständnis seiner administrativen Struktur und Konfigurationsoptionen ist entscheidend für effektives Management und optimale Performance.</block>
+  <block id="3b878279a04dc47d60932cb294d96259" category="section-title">Überblick</block>
+  <block id="cce4a64880bdef067589ead78cd97183" category="paragraph">NetApp Novus ist eine Scale-out-Dateispeicherlösung, die für den Durchsatz und die Skalierbarkeit entwickelt wurde, die moderne KI-Workloads erfordern. Sie vereint viele unabhängige ONTAP Storage-Cluster zu einem einzigen Namespace, den Clients als ein Dateisystem sehen. Novus basiert auf parallel NFS (pNFS), das Metadaten von den Dateidaten trennt. Ein dedizierter Metadaten-Service verwaltet den Namespace, während die Storage-Cluster Dateidaten parallel direkt an Clients bereitstellen. Dadurch entfällt die Durchsatzgrenze eines einzelnen Storage-Clusters, das nicht länger begrenzt, wie schnell das System Daten bereitstellen kann.</block>
+  <block id="e3f903305d24aea914ebcfd39d4a704d" category="paragraph">Ein Novus Deployment lässt sich einfach durch Hinzufügen von Storage-Clustern erweitern. Jeder neue Cluster fügt dem Namespace seine volle Bandbreite und Kapazität hinzu, sodass der Gesamtdurchsatz mit dem Wachstum des Systems steigt, ohne dass Clients erneut eingebunden werden müssen oder störendes Rebalancing erforderlich ist. Der Metadaten-Service skaliert unabhängig von den Datenservern, sodass Sie die Größe des Namespace und die Metadaten-Performance an die jeweilige Arbeitslast anpassen können. Novus ist so konzipiert, dass jeder Storage-Knoten mit voller Geschwindigkeit ausgeführt wird und Komponentenausfälle auch in großem Maßstab als Routine und nicht störend behandelt werden. Das Hauptziel besteht darin, den Datenfluss zu Compute auch dann aufrechtzuerhalten, wenn das System sehr große Größen erreicht.</block>
+  <block id="a56b3bb96bc48a5b57bbf054086c6c51" category="paragraph">Clients verwenden einen Standard NFS-Client, wodurch sich Novus einfach an große GPU- und Rechencluster anpassen lässt. Novus ist mandantenfähig, sodass ein einziges Deployment mehrere isolierte Kunden oder Workloads hosten kann, jeweils mit eigenen separaten Namespaces. Es baut zudem auf dem bewährten Datenmanagement und -schutz von ONTAP auf. Für Kunden bedeutet dies Storage, der die GPUs auslasten kann, die Infrastrukturkosten senkt, indem er mehr Performance aus jedem Knoten herausholt, und sehr große Datensätze in einem einzigen Namespace unterstützt.</block>
+  <block id="fb2463bfe2dcaa5ca6651a285822fb0c" category="paragraph">Novus unterstützt Organisationen, die KI und andere datenintensive Workloads in großem Umfang ausführen. Dazu gehören typischerweise Neoclouds, GPU-as-a-Service-Anbieter, Sovereign Clouds, Hyperscaler sowie große Unternehmen und Forschungseinrichtungen, die KI-Training und -Inferenz betreiben. Novus bietet Vorteile für jeden Kunden, der High-Performance-Computing oder Medienverarbeitung nutzt, einen Durchsatz von mehreren Terabyte pro Sekunde benötigt und sein Storage parallel zur Rechenleistung skalieren möchte.</block>
+  <block id="396f0fa55d99dd1070a3f9192253ba11" category="section-title">Prinzipien des Systemdesigns</block>
+  <block id="c1bf9bbb5761f10e614af8b39c0eaa7e" category="paragraph">Novus wurde auf Basis mehrerer Kernprinzipien entwickelt und gebaut. Diese grundlegenden architektonischen Entscheidungen bestimmen seine Performance, Skalierbarkeit und Ausfallsicherheit. Dies unterstützt Kunden, die hochperformantes Storage benötigen, das die GPU auslastet und die Infrastrukturkosten senkt.</block>
+  <block id="d8ae7fa000beb8aa5e4a17e722c3bc25" category="list-text">Exascale-fähiger Storage</block>
+  <block id="e77c2f9d751a63ceb1dbb8301f04bfe6" category="list-text">Novus ist als für Exascale ausgelegter Software-Defined Storage Grundlagen-Stack konzipiert. Es kombiniert horizontal skalierte pNFS-Metadatenserver mit separaten und disaggregierten Datenservern.</block>
+  <block id="b72dba02dd916467665190bb29cfd2f2" category="list-text">Durchsatz jenseits der herkömmlichen ONTAP Clustergrenzen</block>
+  <block id="0034f2ac15fb7ab94633f497ee1f43c6" category="list-text">Traditionell erreicht ein einzelner ONTAP Cluster eine feste Durchsatzgrenze, die durch die Anzahl seiner Controller und die Bandbreite der Verbindungen festgelegt ist. KI-Training und -Inferenz benötigen jedoch einen Durchsatz, den ein einzelner ONTAP Cluster nicht erreichen kann.</block>
+  <block id="cdea4f3a2d5ff68f9d4db2936937cea0" category="list-text">Skalierung durch Hinzufügen von Clustern</block>
+  <block id="51758880280429d6a30d78f0e32a426a" category="list-text">Novus fasst viele unabhängige ONTAP Cluster, von denen jeder nur aus einem HA-Paar besteht, in einem einzigen Namespace zusammen. Jeder neue Cluster steuert seine volle Bandbreite bei, sodass der Gesamtdurchsatz linear ansteigt. Clients müssen nicht erneut einbinden, und die Storage-Umgebung muss nicht neu ausbalanciert werden.</block>
+  <block id="0755e8892a9b71a403544266cd67100b" category="list-text">Separat skalierbare Metadaten</block>
+  <block id="9c0e1e07c28a07813a67f10d831d48ea" category="list-text">Die Metadatendienstschicht und der geshardete Metadatenspeicher können jeweils von einer auf mehr als 1.000 Instanzen anwachsen. Metadatenkapazität und Anforderungsrate hängen nicht von der Anzahl der verwendeten Datenknoten ab.</block>
+  <block id="9bbaa57b5622a2e30d1e3ded14d75578" category="list-text">Datenknoten mit Leitungsgeschwindigkeit</block>
+  <block id="64afce942600ea951f92f2e2a3367a12" category="list-text">Jeder Datenknoten sollte beim Lesen die volle Geschwindigkeit der Netzwerkkarte und beim Schreiben die volle NVMe-Geschwindigkeit erreichen. Jeglicher ungenutzter Durchsatz pro Knoten stellt lediglich zusätzliche Hardware und Kosten dar.</block>
+  <block id="15f7ab55207219b0744b7800cf3bce74" category="list-text">Resilienz als wichtigste Designrandbedingung</block>
+  <block id="fa985af1482c7f5b083eb335b36cea6d" category="list-text">Bei einer Größenordnung von 1.000 oder mehr Storage-Knoten sind Ausfälle keine Seltenheit. Ausfallsicherheit ist eine grundlegende Designvorgabe und keine nachträgliche betriebliche Überlegung.</block>
+  <block id="7a82daa63e66d18705842b20ebe6e16c" category="section-title">Implementierung von Network File System (NFS)</block>
+  <block id="0762a6cd974851da9de3df7c27f5e3d9" category="paragraph">Novus ist eine softwaredefinierte Implementierung des Network File System (NFS)-Protokolls. Es nutzt NFSv4, insbesondere die Erweiterung Parallel NFS (pNFS), um Metadaten- und Datenpfade zu trennen. Clients können mit Standard-NFS-Clients über NFSv4 auf den Novus Data Director (NDD) zugreifen, während sie über NFSv3 direkt auf die Daten auf den ONTAP Datenservern zugreifen.</block>
+  <block id="edc3b0f9843bf446907c74443f558452" category="section-title">Paralleles Netzwerkdateisystem (pNFS)</block>
+  <block id="7346528094de8a2516e88943d7ddf75a" category="paragraph">Parallel NFS (pNFS) ist eine mit NFSv4.1 eingeführte Funktion, die die Verwaltung von Dateimetadaten vom Zugriff auf Dateidaten trennt. Der NFS-Server übernimmt die Metadatenoperationen und stellt Clients Informationen darüber bereit, wo die Dateidaten gespeichert sind. Clients können dann direkt auf die Daten auf den dedizierten Storage-Geräten und Datenservern zugreifen, anstatt alle Lese- und Schreibvorgänge über den einzelnen Server zu senden.</block>
+  <block id="ff563330f23b190889f5960de8b3c51e" category="paragraph">Der NFS-Server stellt ein Layout bereit, das beschreibt, wie die Daten jeder Datei angeordnet sind und wie der Client darauf zugreifen kann. Abhängig vom Layout und der Storage-Konfiguration kann ein Client parallel mit einem oder mehreren Datenservern kommunizieren. Dies erhöht die Performance der Datenübertragung und reduziert die Last der Datenverarbeitung auf dem Metadatenserver.</block>
+  <block id="22134934a79f3bf7daa0edf44ee1518f" category="paragraph">pNFS unterstützt mehrere Layouttypen, darunter Datei-, Block-, Objekt- und flexible Datei-Layouts. Jeder Typ beschreibt eine andere Art, Dateidaten dem zugrunde liegenden Storage zuzuordnen, sowie eine entsprechende Art des Zugriffs für Clients. Novus verwendet das flexible Datei-Layout.</block>
+  <block id="f9351340d3e59272c0a88862c39c3c1e" category="paragraph">Das flexible Dateilayout von pNFS ist eine neuere Ergänzung zu den Layoutoptionen. Es bietet ein flexibles, dateibasiertes Layout, das Daten auf mehreren Datenservern beschreiben und auch gespiegelte Kopien unterstützen kann. Der Client nutzt die Layoutinformationen, um den geeigneten Datenserver-Pfad für den Zugriff auszuwählen. Dadurch können Deployments die Datenplatzierung und das Zugriffsverhalten an die Storage-Konfiguration und die Workload-Anforderungen anpassen.</block>
+  <block id="4e5ab91395a55ff39c56f0429860b71b" category="section-title">Hauptkomponenten</block>
+  <block id="71ea50f58624c9a8e3bb006b7f6c99de" category="paragraph">Es gibt zwei Hauptkomponenten von Novus, die auf dem pNFS-Standard und der Enterprise-Storage-Expertise von NetApp basieren.</block>
+  <block id="18f20de9fe1eedaeaa192ebc886ac54f" category="list-text">ONTAP Datenserver</block>
+  <block id="433c37725f317b7540178f2e865fc6ac" category="list-text">Der ONTAP Datenserver implementiert die Novus Ebenen. Er speichert Dateidaten und stellt sie NFS-Clients zur Verfügung. Ein Novus Namespace kann seine Dateidaten auf mehrere ONTAP Cluster verteilen, und ein ONTAP Cluster kann mehrere Namespaces bedienen.</block>
+  <block id="eaaa04e22c2ab5544674a11758faf0e8" category="list-text">Novus Data Director (NDD)</block>
+  <block id="917e1cead3bddb81bd3b50ab3ff55b15" category="list-text">Der Novus Data Director (NDD) stellt die Novus Metadatenebene bereit. Er verwaltet die Namespace-Metadaten, verarbeitet Client-Anfragen für Metadatenoperationen und stellt Clients Layouts bereit, die beschreiben, wo Dateidaten über die ONTAP Cluster hinweg gespeichert sind. Clients interagieren mit dem NDD über NFSv4.2 mit pNFS, während der Zugriff auf die eigentlichen Dateidaten direkt über ONTAP erfolgt.</block>
+  <block id="7801aabb25f022a608e31a0494f3bfb3" category="inline-link-macro">Novus Architektur</block>
+  <block id="2a860046fc9aa89fec212c1a00c5376c" category="paragraph">Weitere Details zu diesen Komponenten und ihrem Zusammenwirken enthält <block ref="bca9bed85f55b2a9966229f89c3a23ff" category="inline-link-macro-rx"></block>.</block>
+  <block id="ec278262dc4750d3ab885db3e6b53fad" category="section-title">Zusätzliche Technologien und Konzepte</block>
+  <block id="6e326bd7c7ea0b3a2171f0fca44b2e65" category="paragraph">Es gibt noch einige weitere Konzepte, die für Novus und die zugrunde liegende Technologie relevant sind.</block>
+  <block id="b3ba0fe968ce39dcfc6fe8cc0f1b02da" category="list-text">Namensraum</block>
+  <block id="f4b3a940c31d4e49db53b67e4b7344ee" category="list-text">Ein Namespace ist eine logische Struktur, die Ressourcen organisiert und identifiziert und so deren konsistente Referenzierung innerhalb eines definierten Bereichs ermöglicht. Mit NFSv4 ist der Namespace die Hierarchie von Dateien und Verzeichnissen, die Clients präsentiert wird; er bietet eine einheitliche Ansicht exportierter Dateisysteme, die Clients mithilfe von Pfaden durchsuchen können. Jeder NDD Namespace verfügt über eine eigene Metadatenserverinstanz.</block>
+  <block id="43db2a9bc6b7310c67fd6873bb6ca7a4" category="list-text">Föderation</block>
+  <block id="567ba6bb9780d0358ad99faac6077fb5" category="list-text">Verbund ist eine Technik zur Verbindung unabhängiger Systeme, damit sie zusammenarbeiten können, während sie weiterhin getrennt verwaltet werden; sie kann auf Identitäten, Applikation Services, Netzwerke, Datenbanken und andere Ressourcen angewendet werden. Bei der Verwendung mit Datenanbietern ermöglicht Verbund Benutzern oder Applikationen den Zugriff auf Daten aus mehreren Quellen über eine einheitliche Schnittstelle, während die Anbieter die Kontrolle über ihre Daten behalten; dies unterstützt die Interoperabilität und verringert den Bedarf, Informationen zu zentralisieren oder zu duplizieren.</block>
+  <block id="2b3ea8c2ac323f736480d2b3a6baf7e4" category="list-text">Sharding</block>
+  <block id="6ec2bc21327628241a0cedbb4621f180" category="list-text">Sharding ist eine Technik, um die Daten einer Datenbank auf mehrere Server aufzuteilen, wobei jeder Server einen Teil der Daten speichert und bereitstellt. Kapazität und Performance werden durch die Verteilung von Storage und Abfragelast verbessert.</block>
+  <block id="6cb99182f716fc822a12edd05ffd39bb" category="list-text">Border Gateway Protocol</block>
+  <block id="7e088054248020b7b3af81d7f540a163" category="list-text">Das Border Gateway Protocol (BGP) ist das Routing-Protokoll, das Erreichbarkeitsinformationen zwischen autonomen Systemen, den Netzwerken, aus denen das Internet besteht, austauscht und Pfade anhand von Routing-Richtlinien und Attributen auswählt. Novus nutzt BGP zur Unterstützung seiner mandantenfähigen Architektur.</block>
+  <block id="97918895159c1e7defef81180b7fa3db" category="list-text">Skalierbarer verteilter Metadatenspeicher</block>
+  <block id="afd17178e34e0b5ac01eae548ddb1b3c" category="list-text">Ein skalierbarer verteilter Metadatenspeicher ist ein System, das Metadaten über mehrere Knoten hinweg verwaltet und so hohe Verfügbarkeit, Fehlertoleranz und effizienten Zugriff gewährleistet. In Novus implementiert der Novus Data Director (NDD) einen skalierbaren verteilten Metadatenspeicher (oder einfach _Metadatenspeicher_), um Namespace-Metadaten zu verarbeiten und Clients Layouts für den Zugriff auf Dateidaten bereitzustellen.</block>
+  <block id="30f60d67f457bb040dffde52197a54da" category="section-title">Verwandte Informationen</block>
+  <block id="e3e20b328871eb15b0f991c9d9b602e5" category="inline-link">RFC 8435: Paralleles NFS (pNFS) flexibles Dateilayout</block>
+  <block id="683cfca95420311b20eaf301b6c39149" category="list-text"><block ref="683cfca95420311b20eaf301b6c39149" category="inline-link-rx"></block></block>
+  <block id="1d343564cb9e2afdcf80e6f98eb4e07d" category="inline-link">RFC 8178: Regeln für NFSv4-Erweiterungen und Nebenversionen</block>
+  <block id="5a401aaebd2a0cb7932efa2845408068" category="list-text"><block ref="5a401aaebd2a0cb7932efa2845408068" category="inline-link-rx"></block></block>
+  <block id="26c39d0adfa36a44f9946d08971693be" category="inline-link">RFC 8881: Network File System (NFS) Version 4 Minor-Version-1-Protokoll</block>
+  <block id="d8023d4877c353d5e7fd12805bd4423c" category="list-text"><block ref="d8023d4877c353d5e7fd12805bd4423c" category="inline-link-rx"></block></block>
+  <block id="224d0fd2fc3764f64d513cd83eba38c7" category="inline-link">RFC 7862: Netzwerkdateisystem (NFS) Version 4 Nebenversion 2 Protokoll</block>
+  <block id="1845814b98136a2d15254aa757e22815" category="list-text"><block ref="1845814b98136a2d15254aa757e22815" category="inline-link-rx"></block></block>
+  <block id="57cf9865afb74c46569ca25524642533" category="summary">Die Novus-Architektur besteht aus Instanzen des Novus Data Director (NDD) und ONTAP-Datenservern. Die ONTAP-Datenserver unterstützen den Datenpfad, während der NDD Metadaten und Client-Zugriff über Parallel NFS (pNFS) verwaltet.</block>
+  <block id="6398e7f4abf482b17972a25f35f3c004" category="doc">Novus Storage-System-Architektur</block>
+  <block id="5dac09461534086ea3d9d6360aa1c860" category="paragraph">Die Datenserver sind speziell für Novus entwickelte ONTAP Cluster. Sie implementieren die Novus Datenebene, speichern Dateidaten und stellen sie den NFS-Clients zur Verfügung. Ein Novus Namespace kann seine Dateidaten auf mehrere ONTAP Cluster verteilen; ein Cluster kann viele verschiedene Namespaces bedienen. Diese Flexibilität ermöglicht es, Kapazität und Performance durch das bedarfsgerechte Hinzufügen von Datenservern zu erweitern.</block>
+  <block id="abe3373cc8ef939fbfdc6949f08b6f76" category="paragraph">Clients greifen mit einem Standard NFS-Client auf die ONTAP Datenserver zu, ohne dass eine benutzerdefinierte NetApp Software erforderlich ist. Nachdem ein Client vom Novus Data Director ein Dateilayout erhalten hat, kann er Dateidaten direkt auf den ONTAP Datenservern über NFSv3 und optional über RDMA lesen und schreiben. Große Datenmengen werden nie über den Novus Data Director geleitet, sodass der Datenverkehr parallel über die Datenserver verläuft.</block>
+  <block id="b3dc264a33bb985fc505f1536d237b49" category="paragraph">Die Datenserver nehmen nicht an der Verwaltung des Namespace teil. Sie speichern die Daten jeder Datei als Backing-Dateien in ONTAP Volumes. Ein ONTAP Datenserver verwaltet die Novus Namespace-Metadaten nicht, etwa die Verzeichnisstruktur oder wie Dateien per Striping über Datenserver verteilt werden.</block>
+  <block id="262b8b361e8ef950b3378b9b626c2fe4" category="paragraph">Das AFF A90 für NetApp Novus ist eine Version des AFF A90, die für Novus mit ONTAP entwickelt wurde. Zu den Merkmalen gehören:</block>
+  <block id="29734b1e97e6a7d798ed948f394323f9" category="list-text">Zusätzliche duale NVRAM-Karten</block>
+  <block id="ab708d2d36bd733efdff9bf0fb28993c" category="list-text">Netzwerkadapter mit hoher Bandbreite</block>
+  <block id="6896d1515a3999ac7d31ca541034f0ed" category="list-text">Als standardmäßiges ONTAP HA-Paar konfiguriert</block>
+  <block id="1d5c345e7e7e24044b3f31805362cf7c" category="list-text">Schützt Daten mit RAID-DP oder RAID-TEC.</block>
+  <block id="7757e4ace5e1553410d74316b62ef89d" category="paragraph">Standard ONTAP Cluster können nicht als Novus-Datenserver verwendet werden; nur speziell für Novus entwickelte Plattformen werden unterstützt.</block>
+  <block id="4227331a109e4a12d9454a0e24ef8832" category="section-title">Novus Data Director</block>
+  <block id="844b1e067078fa01806c6815dcc1e5c4" category="paragraph">Der Novus Data Director (NDD) ist eine Implementierung der Rolle des Metadatenservers (MDS) in der pNFS-Architektur und stellt die Novus Metadaten-Ebenen bereit. Ein _MDS host_ ist ein physischer Server, auf dem Linux sowie die MDS-Protokoll-Services und Metadatenspeicher ausgeführt werden.</block>
+  <block id="add452f0041bbcae103c39466f9361aa" category="paragraph">Das NDD präsentiert den Clients jeden Namespace als ein einzelnes Dateisystem. Es verwaltet die Namespace-Metadaten: Dateien und Verzeichnisse, Dateiattribute, die Zuordnung, wo die Daten jeder Datei gespeichert sind, sowie den Protokollstatus, der zur Koordination des Clientzugriffs erforderlich ist. Clients hängen einen Namespace über seine virtuelle IP-Adresse ein und kommunizieren mit dem NDD über NFSv4.2 mit parallel NFS (pNFS). Das NDD verarbeitet alle Metadatenoperationen wie Suchvorgänge, das Erstellen von Dateien und Attributänderungen. Wenn ein Client eine Datei öffnet, stellt das NDD ein pNFS Flexible File Layout bereit, das dem Client mitteilt, welche Datenserver die Dateidaten enthalten. Der Client kann dann Lese- und Schreibvorgänge direkt mit den ONTAP Datenservern durchführen; das NDD befindet sich im Metadatenpfad, aber nicht im Datenpfad.</block>
+  <block id="340d58c1959c2c949a557cd805569263" category="paragraph">Das NDD ist als Software implementiert, die auf einem Cluster aus mindestens drei dedizierten Servern ausgeführt wird. Es kombiniert die Metadatenserverprozesse mit einer replizierten, verteilten Datenbank, die die Namespace-Metadaten auf verschlüsseltem lokalem Storage speichert. Jeder Namespace führt seine eigenen Metadatenserverprozesse auf mehreren dieser Server aus. Alle funktionsfähigen Server kündigen die virtuelle IP-Adresse des Namespace an, wodurch die Clientlast verteilt wird und Clients ein Failover ohne erneutes Mounten ermöglicht wird. Da die maßgeblichen Metadaten in der replizierten Datenbank gespeichert sind, kann ein Server ausfallen und neu gestartet werden, ohne dass der Namespace-Status verloren geht.</block>
+  <block id="19d2081a074b45ead1a875d093f20e08" category="paragraph">Die Platzierung von Daten auf den ONTAP Clustern wird durch den NDD gesteuert. Er führt eine Registrierung der Datenserver, stellt mithilfe einfacher NFS-Prüfungen sicher, dass jeder Datenserver verfügbar ist, und überwacht die freie Kapazität auf jedem Server. Wenn eine Datei erstellt wird, wählt der NDD die Datenserver aus, erstellt die Backing-Dateien über NFS und zeichnet deren Speicherorte auf. Wenn ein Datenserver nicht mehr verfügbar ist, platziert der NDD dort keine neuen Daten mehr und ruft Client Layouts zurück, die darauf verweisen.</block>
+  <block id="15a576377533d9c92e21e7779b573599" category="section-title">Novus Deployment</block>
+  <block id="969436d3093ede333ae168004b0595f3" category="paragraph">Die folgende Abbildung veranschaulicht auf hoher Ebene ein typisches Novus Deployment. Zu den wichtigsten Aspekten gehören ein einzelner Namespace mit mehreren Novus Data Directors und ONTAP-Datenserverknoten. Diese Architektur bietet hohe Verfügbarkeit und geringe Latenz zur Unterstützung der Backend-GPU-Server.</block>
+  <block id="4b7c1627fd35a8830d7d2c5a10b4d709" category="paragraph"><block ref="4b7c1627fd35a8830d7d2c5a10b4d709" category="inline-image-macro-rx" type="image"></block></block>
+  <block id="df24b5171a05e7d224bc6ffb72a52962" category="summary">Es gibt einige wichtige Aspekte der Novus-Umgebung und ihrer Verarbeitung, die Sie verstehen sollten.</block>
+  <block id="067f30e2321a6b32de622bfdadefb425" category="doc">Novus Storage-Systemumgebung und -verarbeitung</block>
+  <block id="4c3aa44c7ffe90542611736ad836a238" category="section-title">Interne Kommunikation zwischen Novus Data Director und ONTAP data server</block>
+  <block id="b95aabb5777e63df44b17e9615fd17b1" category="paragraph">Die Novus Data Directors kommunizieren mit den ONTAP Datenservern, um Dateizugriff und Verwaltung zu unterstützen. Meist geht dies vom NDD aus und nicht von den ONTAP Servern.</block>
+  <block id="fb317e403279651c17b57d9410a33108" category="section-title">ONTAP Datenserver-Erkennung</block>
+  <block id="9dab92a6c10e53b458ff7b5acd4c11f2" category="paragraph">Die Novus Data Directors müssen identifizieren, welche Datenserver verfügbar sind. ONTAP initiiert keine Kommunikation mit dem Novus Data Director. Ein Operator oder ein Tool registriert jeden Datenserver über die<block ref="83281a38646516af2d9a9d99dd333845" prefix=" " category="inline-code"></block> Konfigurationsdatei, die beim Start verwendet wird; Datenserver können auch mit dem Befehl<block ref="aa7334da829d5d73f1695920695480b4" prefix=" " category="inline-code"></block> manuell hinzugefügt werden. Jeder Datenserver erscheint als Zeile im verteilten Metadatenspeicher, einschließlich Host, Export, Ports, Status und Kapazität.</block>
+  <block id="f3d46806d1b2260acec6a3d19fa52b4e" category="section-title">Verfügbarkeit des ONTAP Datenservers</block>
+  <block id="cfd19b34b2fb1b2d359ceef808816169" category="paragraph">Zur Ermittlung der Verfügbarkeit jedes ONTAP Datenservers kommen verschiedene Verfahren zum Einsatz.</block>
+  <block id="83622997d22f5f18b9b09bd364cb673e" category="list-text">Heartbeat</block>
+  <block id="83349a612b7d8312a451c8b34f381038" category="list-text">Der MDS sendet über TCP einen NFSv3-NULL-RPC-Aufruf an jeden Online-Datenserver. Standardmäßig geschieht dies alle 5 Sekunden mittels einer Heartbeat-Nachricht.</block>
+  <block id="387cc1dc754d1c6aecd9985636e56d23" category="list-text">Offline gehen</block>
+  <block id="9b88b83eefd57ec79e4b0812fec1989c" category="list-text">Nach einer bestimmten Anzahl aufeinanderfolgender Ausfälle wird der Datenserver als offline markiert. Der MDS legt keine neuen Dateien mehr darauf ab und fordert Clients auf, die Layouts zurückzugeben, die auf ihn verweisen.</block>
+  <block id="4c9c10bd1e5d6ea2cc927c5cecafa351" category="list-text">Rückkehr</block>
+  <block id="ac2be31b6dad5d8490b20119c10cfd48" category="list-text">Nach genügend erfolgreichen Prüfungen in Folge kehrt es in den Online-Status zurück. Eine Wartezeit verhindert, dass es ständig hin- und herwechselt.</block>
+  <block id="4f09617a0d0425364705ca49fa432aad" category="list-text">Client-Fehler zählen nicht</block>
+  <block id="22b4455a82198d391f20acfdba1f53f8" category="list-text">Wenn ein Client einen Fehler meldet, wird dieser lediglich protokolliert. Der Systemstatus des ONTAP Datenservers wird ausschließlich durch die Probes bestimmt.</block>
+  <block id="52b918d1f31e3257e61adbbb0e0a4829" category="list-text">ONTAP Failover ist unsichtbar</block>
+  <block id="3ac5d75dd1f2aff51ad8c12b5e1a7ca2" category="list-text">Wenn ein ONTAP HA pair ein Takeover ausführt, bemerkt das MDS dies nur anhand von Probe-Timeouts.</block>
+  <block id="9648cd08e415897e1c52a6de9f60258a" category="section-title">Dateninhalte des ONTAP Datenservers</block>
+  <block id="317af1a9720679746bbbcd3a15f1294a" category="paragraph">Das NDD fragt ONTAP nicht, was es speichert. Es weiß es bereits, da es jede Backing-Datei selbst erstellt:</block>
+  <block id="281180ff46a93cd63646c306eacb2458" category="list-text">Beim Erstellen einer Datei wählt der MDS die Datenserver aus, erstellt die Backing-Dateien auf ihnen und speichert das Ergebnis in der Stripe Map im verteilten Metadatenspeicher. Die Stripe Map zeichnet auf, welcher Datenserver und welches NFS-Dateihandle jeden Stripe und jede Spiegelung enthalten.</block>
+  <block id="a5a6be3a47b0f8aac382254c456512e3" category="list-text">Die Sicherungsdateien auf ONTAP haben ein bestimmtes Namensformat im NDD.</block>
+  <block id="6ac439a0281ff3d06c7d477b7df9431b" category="list-text">Die Kapazität ist der einzige Betriebswert, den das NDD mit statvfs() bei jedem gemounteten Export von ONTAP ausliest.</block>
+  <block id="02199364ea1025a345eeeec8efa006c2" category="list-text">Die Dateigröße wird nicht anhand von ONTAP überprüft. Sie wird aus dem Layout-Commit des Clients ermittelt.</block>
+  <block id="004238df02d138a0bc4de2239fbdb867" category="section-title">Hochverfügbarkeit und Ausfallsicherheit für den NDD Cluster</block>
+  <block id="749d25be3bbe1e0288175d1788e12dd6" category="paragraph">Die von den Novus Data Directors verankerte Metadatenebene gewährleistet im System eine hohe Verfügbarkeit und Ausfallsicherheit.</block>
+  <block id="a09c4080507bf2aa1c48bb2dd627b314" category="section-title">Clusterdesign</block>
+  <block id="05bdc5e1d582231fc909c611fa904739" category="paragraph">Novus nutzt einen Multi-Host-Cluster, um eine hohe Verfügbarkeit und Fehlertoleranz für die NDD Services sicherzustellen.</block>
+  <block id="88f2ef300bed6a97a6996812cef84033" category="list-text">Drei Hosts mit drei Ausfalldomänen</block>
+  <block id="8cd795e1895b6a7adc4592fa8c5e392a" category="list-text">Ein minimaler NDD-Cluster besteht aus drei physischen Hosts oder virtuellen Maschinen (VMs), die auf separaten Servern bereitgestellt sind. Auf jedem Host läuft ein MDS-Prozess und ein Metadatenspeicherknoten. Der Cluster ist so konzipiert, dass er den Ausfall eines Hosts übersteht.</block>
+  <block id="8328deeae9c1133a717dc0b9baf7ed18" category="list-text">Alle Replikate dienen</block>
+  <block id="2555e79124e86f65b8d423018c63d770" category="list-text">Jede MDS-Replik bedient Clients gleichzeitig, ohne dass eine davon als Standby vorgesehen ist. Alle fehlerfreien Replikate geben dieselbe VIP über BGP bekannt. BFD (fast link-failure detection) ist erforderlich, da die BGP-eigenen Timer allein kein vollständig akzeptabler Failover-Mechanismus sind. Eine Replik gibt die VIP nur dann bekannt, wenn ihr NFS-Service, ihr Gateway und ihre Metadatenspeicherverbindung vollständig für die Client-Verarbeitung bereit sind.</block>
+  <block id="70fde657046d813243fa244d73767622" category="list-text">Metadatenreplikation</block>
+  <block id="d5263a3c9c80994a957b90e265f45e4b" category="list-text">Der verteilte Metadatenspeicher verwaltet drei synchrone Kopien. Ein Arbitrator verhindert ein Split-Brain-Szenario, indem er sich für Nichtverfügbarkeit entscheidet, statt zuzulassen, dass beide Seiten schreiben.</block>
+  <block id="1e9da5a08664f9f16e4ceed6d4875a28" category="list-text">Neustarts sind sicher</block>
+  <block id="51c0c113611246c1174fa0d0d95c8bf3" category="list-text">MDS-Prozesse speichern keinen eigenen Zustand; der verteilte Metadatenspeicher enthält die maßgeblichen Metadaten.</block>
+  <block id="eaf4c4ddc21bf0f1edade472e923a1f5" category="section-title">Einschränkungen und Vorsichtsmaßnahmen</block>
+  <block id="9a015298a58b38114a68c34e922c461d" category="paragraph">Außerdem sollten Sie sich der folgenden Einschränkungen und Vorsichtsmaßnahmen bewusst sein:</block>
+  <block id="fa12fd5c6944884f351dfc30615a73a6" category="list-text">Für die Eigentümerschaft von Unterbäumen erfolgt kein automatisches Failover. Der Namespace kann in Unterbäume aufgeteilt werden, von denen jeder einem MDS gehört. Fällt ein Eigentümer aus, hängt sein Unterbaum, bis der Eigentümer zurückkehrt, selbst wenn der VIP bereits verschoben wurde.</block>
+  <block id="bfe5026f08754ffe2fa5eb9a3a586c67" category="list-text">Ein Hostausfall betrifft alle Mandanten auf diesem Host, da jeder Mandant über eine Replik pro Host verfügt.</block>
+  <block id="a4b6c16dc63a1380be4a9c18f2a4894b" category="list-text">Clients müssen die VIP und nicht eine Host-IP einbinden. Andernfalls kann der Client kein Failover durchführen.</block>
+  <block id="44b47d6016953ad319f4fc3107d7e699" category="list-text">Hard Mounts können während der Wiederherstellung blockieren. Eine blockierte Mount-Verbindung bedeutet nicht, dass Daten verloren gegangen sind.</block>
+  <block id="10194deb5ecf48e83e20efe587cd3538" category="list-text">Wartungsarbeiten erfolgen immer nur an jeweils einer Replik. Zunächst wird die Replik aus der VIP entfernt und entlastet.</block>
+  <block id="d70a32ab91e13d5405a25beff90b23f8" category="summary">Die Anforderungen von Novus lassen sich im Allgemeinen in drei Kategorien einteilen.</block>
+  <block id="d6bad7f9eb22c7c75e842e3350cc7a47" category="doc">Novus Anforderungen</block>
+  <block id="a104bb88e3775e12cef6be6b03a095d9" category="admonition">Weitere Informationen zu den Produktanforderungen und -beschränkungen finden Sie im NetApp Hardware Universe und im Interoperability Matrix Tool.</block>
+  <block id="80137df58a946ee06ce041ff97ffa01c" category="paragraph">Für die mit Novus verwendeten ONTAP-Datenserver gelten verschiedene Anforderungen und Einschränkungen. Für die erste Produktversion handelt es sich um eine ONTAP-basierte AFF Plattform mit Novus-spezifischen Hardwareerweiterungen und einem eingeschränkten Software- und Konfigurationsprofil. Das unterstützte Design ist zum Marktstart bewusst begrenzt, wobei die wichtigsten Anforderungen und Einschränkungen ausdrücklich genannt werden.</block>
+  <block id="0412c8fc8fdf62a908f6df80191c9797" category="list-text">AFF A90 für NetApp Novus</block>
+  <block id="78ad06512c37018c753d3b8696262914" category="list-text">Dies ist ein AFF A90 System, das speziell für Novus konfiguriert ist und in einem Novus Deployment als ONTAP Datenserver verwendet wird. Jedes AFF A90 für NetApp Novus ist ein ONTAP HA-Paar mit zwei Nodes, ohne Switches, mit Dual NVRAM und 400GbE Hostnetzwerk.</block>
+  <block id="19d3ac248b5c90139734c975779a07fc" category="list-text">ONTAP-Details</block>
+  <block id="57b88125c68ea728d9c4a56530948ea3" category="list-text">Auf den Novus ONTAP Datenservern läuft eine angepasste Version von ONTAP 9.19.1.</block>
+  <block id="0b9c6eef4e3d3a222eb04e910d252339" category="list-text">Lizenzierung</block>
+  <block id="0cfd223d986e720ebc66e8922ee80fbe" category="list-text">Novus nutzt ONTAP One. Es ist keine zusätzliche Lizenzierung erforderlich.</block>
+  <block id="62729d45015204d3c18b606e8b130fba" category="list-text">NVRAM und Basishardware</block>
+  <block id="19df370f56ca362e0f12a957c2f24e3d" category="list-text">Der ONTAP Datenserver benötigt zwei NVRAM-Karten anstelle der standardmäßigen Einzelkartenkonfiguration. Das System muss die AFF Hardwarekonfiguration für Novus verwenden, einschließlich einer Werkskonfiguration, die die Dual-NVRAM ONTAP Datenservervariante identifiziert.</block>
+  <block id="6fdb75d7463ed3b21de808a4997142a6" category="list-text">Netzwerkhardware</block>
+  <block id="d382787d6a25ca6ebe3e0120a0e69179" category="list-text">Der ONTAP Datenserver benötigt CX-7 Netzwerkkarten, die 400G Frontend-, 400G HA Back-to-Back- und 100G Cluster Back-to-Back-Konnektivität unterstützen.</block>
+  <block id="f23eb97e49afc006ec38a2844e5d2d9c" category="list-text">Clustergröße und HA</block>
+  <block id="5bc926c2e260a7d4cae7682f7a9f3805" category="list-text">Das unterstützte ONTAP Datenserver Deployment ist ein einzelnes HA-Paar, implementiert als Cluster ohne Switches mit zwei Nodes.</block>
+  <block id="df926542d1d5a9624603245475e2182a" category="list-text">SVM Anforderung</block>
+  <block id="9f042b7e4e7ab06ad0d8ac3c0161e928" category="list-text">Die Unterstützung ist auf eine Daten-SVM pro Cluster beschränkt.</block>
+  <block id="9985b4390c40137573e6da05caf85874" category="list-text">Protokolle</block>
+  <block id="8f98f9138ea133966cc3046379b7caa5" category="list-text">Der ONTAP Datenpfad unterstützt ausschließlich NFSv3. In der ersten Version unterstützt der ONTAP Datenpfad keine anderen Protokolle (NFSv4, SMB, S3, SAN-Protokolle).</block>
+  <block id="41fd49de9a67d9c0c7a368dfec87cf55" category="paragraph">Der Novus Data Director (NDD) ist eine Implementierung des Metadatenservers (MDS), wie in der Parallel NFS (pNFS)-Architektur definiert. Es handelt sich um ein softwaredefiniertes Paket, das auf einem entsprechend konfigurierten Server ausgeführt wird.</block>
+  <block id="ab89730b1c0ddbc96294317b88683dd7" category="admonition">Für ein unterstütztes Deployment sind mindestens drei Novus Data Directors erforderlich. Jeder muss sich in einer separaten Ausfalldomäne befinden, um hohe Verfügbarkeit und Fehlertoleranz zu gewährleisten. Zur Ermittlung der richtigen Anzahl von AFF A90 für Novus Systeme und NDD Server für Ihre Umgebung und Workload steht Ihnen Ihr NetApp Account-Team zur Verfügung.</block>
+  <block id="5f4e9c328b9900db18c9c15431444402" category="list-text">Zusammenfassung der Host-Plattform</block>
+  <block id="f6b126dfffe01c1d4e08552b0e457433" category="list-text">Ein vom Kunden oder einem Partner bereitgestellter Server, der die Hardware- und Firmware-Konfigurationsanforderungen von NetApp Novus erfüllt. Die Hosts müssen RHEL 9 mit NVMe-Laufwerken in RAID1 (2 Laufwerke) oder RAID10 (4 bis 12 Laufwerke) ausführen.</block>
+  <block id="b6406c75c0350aec23c47fee1ee2a193" category="list-text">Linux und NFS</block>
+  <block id="7151cfccfe49d166eb7ed1b2a3e0a542" category="list-text">Red Hat Linux 9.8 mit NFSv4 (v4.2); pNFS muss aktiviert und korrekt konfiguriert sein.</block>
+  <block id="407b3fa32a9da4d905f9bcac5ca88dd0" category="list-text">Minimales Cluster Deployment</block>
+  <block id="371667d4c676e528821c40011ab19822" category="list-text">Drei Novus Data Directors in drei separaten Ausfalldomänen unterstützen mindestens ein ONTAP HA-Paar. Jeder Mandant verfügt über einen eigenen Datenbankcluster mit drei Kopien der Daten (eine auf jedem Host).</block>
+  <block id="a5fa5746370b608090b994a97b49e98b" category="list-text">Netzwerk</block>
+  <block id="09c0693af0c4d2ca6fffac5a6cfc15c6" category="list-text">Jeder Mandant ist in einem eigenen VLAN und VRF isoliert.</block>
+  <block id="8677447f85f9fe9f64b0a1fdc8257df7" category="section-title">Novus Clients</block>
+  <block id="a0313a5eee50de66036769f364a3da54" category="paragraph">Das flexible NFS-Dateilayout wird von den Standard-NFS-Clients unterstützt, die mit Ubuntu 24.04 und höher sowie mit Red Hat Linux 9.8 und höher verfügbar sind. Für ein flexibles Dateilayout mit Striping wird nur der NFS-Client unter Ubuntu 26.04 unterstützt.</block>
+  <block id="e1255e2b38f609706d5012298e1d8572" category="list-text"><block ref="e1255e2b38f609706d5012298e1d8572" category="inline-link-macro-rx"></block></block>
+  <block id="e5e09031843479ef9ef8cbbd4c2f404c" category="inline-link">NetApp Hardware Universe</block>
+  <block id="4c1c93397a0ad82f0b80502a6c7c0799" category="list-text"><block ref="4c1c93397a0ad82f0b80502a6c7c0799" category="inline-link-rx"></block></block>
+  <block id="918d32b75f0ab883abba3a8dc0c3ae8d" category="inline-link">Interoperabilitätsmatrix-Tool</block>
+  <block id="1348884cba210fd3710a88c66a82ead4" category="list-text"><block ref="1348884cba210fd3710a88c66a82ead4" category="inline-link-rx"></block></block>
+  <block id="8bbb4bcec95e49c78db0a96031291796" category="summary">Es stehen Ihnen zusätzliche Ressourcen zur Verfügung, die Sie bei der Verwaltung und dem Support von Novus unterstützen und mit denen Sie mehr über ONTAP sowie die zugehörigen NetApp Produkte und Services erfahren können.</block>
+  <block id="f6e049d51130319c9676fa72ba222714" category="doc">Zusätzliche Ressourcen für Novus Storage-Systeme</block>
+  <block id="005d884ee35bad9a1f620da17f3dd01d" category="section-title">Novus und verwandte Ressourcen</block>
+  <block id="504ab4dbe5e77c1f7c6c877d6215262e" category="inline-link">NetApp Novus</block>
+  <block id="e7bf046058094c6ea353835df32f9828" category="list-text"><block ref="e7bf046058094c6ea353835df32f9828" category="inline-link-rx"></block></block>
+  <block id="eb75aeb3b4b2b9734ba3e52f5483f0b2" category="section-title">ONTAP-Dokumentation</block>
+  <block id="b33eab3f59e19afa3da64a7838372c21" category="inline-link">Einheitliches ONTAP</block>
+  <block id="8cba816055afe0aa04b7fa2e9b1ba364" category="list-text"><block ref="8cba816055afe0aa04b7fa2e9b1ba364" category="inline-link-rx"></block></block>
+  <block id="3a77755c4eaf7897cda1f7db8e722428" category="inline-link">ONTAP Automatisierung</block>
+  <block id="486f6a4f906831713aed8c2567b3d906" category="list-text"><block ref="486f6a4f906831713aed8c2567b3d906" category="inline-link-rx"></block></block>
+  <block id="0659d428df833a806e29e65e632d380a" category="section-title">NetApp Support</block>
+  <block id="9d2169c1c2855b78a7aeaa4f42d27dc7" category="inline-link">NetApp Support Site</block>
+  <block id="df9f9e9d2170bb250eb3337384525b86" category="list-text"><block ref="df9f9e9d2170bb250eb3337384525b86" category="inline-link-rx"></block></block>
+  <block id="9ed4a475dd3705157a9fed8811f63ce2" category="inline-link">NetApp Interoperabilitätsmatrix-Tool</block>
+  <block id="f6735f5b05187d612456240f1b4e15a9" category="list-text"><block ref="f6735f5b05187d612456240f1b4e15a9" category="inline-link-rx"></block></block>
+  <block id="668e2078ef1b1722c77cdb5c523a4463" category="inline-link">NetApp Wissensdatenbank</block>
+  <block id="0a33bb860367c3285ff09c33b79eef88" category="list-text"><block ref="0a33bb860367c3285ff09c33b79eef88" category="inline-link-rx"></block></block>
+  <block id="d41d8cd98f00b204e9800998ecf8427e" category="summary"></block>
+  <block id="d6e3d74dae457438c77a9af9b45ebdb5" category="doc">Rechtliche Hinweise für das Novus Storage-System</block>
+  <block id="e9c44bbfd795a5d63d74c6a77afee70d" category="paragraph">Rechtliche Hinweise bieten Zugriff auf Urheberrechtsvermerke, Marken, Patente und mehr.</block>
+  <block id="6016a2b341113bf496b719905398ecd2" category="section-title">Copyright</block>
+  <block id="52009bb7ee17227f566cd26a02caee56" category="inline-link-macro"><block ref="52009bb7ee17227f566cd26a02caee56" category="inline-link-rx"></block></block>
+  <block id="a1a9afcf552a769c282769271829889a" category="paragraph"><block ref="a1a9afcf552a769c282769271829889a" category="inline-link-macro-rx"></block></block>
+  <block id="126a02652da6de02962cf1b654fd6376" category="section-title">Marken</block>
+  <block id="c4ce4761e466527d26b3e3d5ed1006fd" category="paragraph">NETAPP, das NETAPP-Logo und die auf der NetApp Trademarks-Seite aufgeführten Marken sind Marken von NetApp, Inc. Andere Firmen- und Produktnamen können Marken ihrer jeweiligen Eigentümer sein.</block>
+  <block id="f99aa604031e5049799e73b5c3748a98" category="inline-link-macro"><block ref="f99aa604031e5049799e73b5c3748a98" category="inline-link-rx"></block></block>
+  <block id="5d545fe5152641e2ebe654e336e520e5" category="paragraph"><block ref="5d545fe5152641e2ebe654e336e520e5" category="inline-link-macro-rx"></block></block>
+  <block id="be89498d2f8a22ce47c02ba9795fe2af" category="section-title">Patente</block>
+  <block id="d0b19d36be2c5f16e9aef46c8a452d3d" category="paragraph">Eine aktuelle Liste der NetApp owned patents finden Sie unter:</block>
+  <block id="88e5eabd3917048b6927c42496b98f86" category="inline-link-macro"><block ref="88e5eabd3917048b6927c42496b98f86" category="inline-link-rx"></block></block>
+  <block id="dd38f906b37d412de7d1c1dcf4cbf31c" category="paragraph"><block ref="dd38f906b37d412de7d1c1dcf4cbf31c" category="inline-link-macro-rx"></block></block>
+  <block id="56c34c6410dd45c5cec44149ad0ce037" category="section-title">Datenschutzrichtlinie</block>
+  <block id="8acb58cbd50ef1b468a020ee0bd351d3" category="inline-link-macro"><block ref="8acb58cbd50ef1b468a020ee0bd351d3" category="inline-link-rx"></block></block>
+  <block id="2352c4e1f4d0024ade0869e00e6243f4" category="paragraph"><block ref="2352c4e1f4d0024ade0869e00e6243f4" category="inline-link-macro-rx"></block></block>
+  <block id="c0227cef6f07a8cd2ac72f2945b031aa" category="section-title">Open Source</block>
+  <block id="9b73989307c1975dfa4d5e1581e4afe8" category="paragraph">Hinweisdateien enthalten Informationen über Urheberrechte und Lizenzen Dritter, die in NetApp Software verwendet werden.</block>
+  <block id="85de280c3a5f2d52ffa67a8440061501" category="summary">Informationen zu den neuen Funktionen in NetApp Novus.</block>
+  <block id="30b88d110cd8ae8729a94c48d6f97c3a" category="doc">Neuerungen in der ersten Version des Novus Storage Systems</block>
+  <block id="787ce35d599e16c9d9a27419a2dcb3a1" category="section-title">Erstveröffentlichung von Novus</block>
+  <block id="23334411d61d606c0a9541d73b783565" category="paragraph">NetApp Novus kombiniert die Skalierbarkeit von parallelem NFS (pNFS) mit den bewährten Datenmanagementfunktionen von ONTAP und bietet so eine hochperformante Storage-Lösung für KI und andere datenintensive Workloads. Es ist auf höchste Durchsatzraten und geringe Latenz ausgelegt und erfüllt damit die Anforderungen von Kunden mit Exascale-Computing und KI-Fabriken im Gigawatt-Bereich. Die folgenden Seiten enthalten weitere Informationen zur Architektur und zu den Anforderungen an das Deployment.</block>
+  <block id="83471ca34a8dcef4f963ba05672dd66c" category="inline-link-macro">Informationen zu Novus</block>
+  <block id="cb9f8001fc9fd393f841a963e817f9eb" category="list-text"><block ref="cb9f8001fc9fd393f841a963e817f9eb" category="inline-link-macro-rx"></block></block>
+  <block id="8df21f7a5e6b140aa5885d0ec4270c76" category="list-text"><block ref="8df21f7a5e6b140aa5885d0ec4270c76" category="inline-link-macro-rx"></block></block>
+  <block id="f1a74f72dd4d807ff3fdd42ba3446293" category="summary">Die Novus Data Directors (NDD) bilden das Fundament der Novus-Metadatenebene und managen die Verteilung und Zuständigkeit von Metadaten über die MDS-Knoten hinweg. Mit der NDD Befehlszeilenschnittstelle können administrative Aufgaben ausgeführt werden. Vor dem Deployment von NetApp Novus in einer Produktionsumgebung ist es unerlässlich, die administrative Struktur und die Konfigurationsoptionen zu verstehen.</block>
+  <block id="09d685f2d4553e48231d2f3f730da040" category="doc">Informationen zur Verwendung des Novus Data Director</block>
+  <block id="4032b78e2449831b67fae92e48fda6ab" category="section-title">Novus Befehlszeilenschnittstelle</block>
+  <block id="cda2b41ffced1ff139ce493eceb392b8" category="paragraph">Sie verwalten den Novus Data Director über die Linux Befehlszeilenschnittstelle eines der aktiven MDS Hosts. Eine Verbindung zu einem MDS Host ist lokal oder über SSH möglich. Für die NDD Befehlszeilenschnittstelle stehen zwei primäre Werkzeuge zur Verfügung.</block>
+  <block id="3403879e8d31cb61a2232bf4a2153933" category="list-text">mds-admin</block>
+  <block id="df761b95de637b0e220003200a747113" category="list-text">Läuft auf einer einzelnen Knoteninstanz (einem Namespace) in mehreren unten beschriebenen Bereichen. Der Befehl stellt eine Verbindung zum pnfs-mds-Admin-Endpunkt her (standardmäßig Port 50051).</block>
+  <block id="7499ac7c7ba65a0b9b16206c241a5687" category="list-text">ndd-admin</block>
+  <block id="93e607c902f5aaf4fa7cc4de180b5521" category="list-text">Es arbeitet für das gesamte NDD Deployment (alle Hosts und Namespaces). Sie können Hosts vorbereiten, Namespaces provisionieren und Administrations- und Wartungsaufgaben wie Backup und Restore sowie Schlüsselrotation und Upgrades durchführen. Es führt<block ref="3403879e8d31cb61a2232bf4a2153933" prefix=" " category="inline-code"></block> bei Bedarf in Ihrem Namen Befehle aus.</block>
+  <block id="574fde817c98b1c22ac89406bf211a81" category="section-title">Zur Novus-Administration wird <block ref="3403879e8d31cb61a2232bf4a2153933" prefix=" " category="inline-code"></block> verwendet</block>
+  <block id="d8e633f94a2590b318b82d362f76462d" category="paragraph">Mit der NDD CLI können Sie verschiedene administrative Aufgaben auf dem Novus Data Director durchführen. Diese Aufgaben lassen sich in mehrere Kategorien einteilen.</block>
+  <block id="83a63b05ffa2a1626642daa7270bf40b" category="admonition">Bei der Ausführung von Befehlen auf dem NDD ist Vorsicht geboten. Einige Befehle können den Systemzustand verändern oder mit höheren Risiken verbunden sein. Andere, wie beispielsweise die Knotenbefehle <block ref="2704ddced71e877905600819eb5a63b1" prefix="(" category="inline-code"></block>,<block ref="c996dfdd58f536b0fc9db6851c348341" prefix=" " category="inline-code"></block>,<block ref="fb433a9b7897073e3d41673a4e2e35a5" prefix=" " category="inline-code"></block>), können Schäden verursachen.</block>
+  <block id="3e78d50cabed40bc7a0968312d0543a2" category="list-text">Systemstatus, Diagnose und Support</block>
+  <block id="63d96388c81952d00cb40d54dd5ecf51" category="list-text">Status des NDD Clusters ermitteln</block>
+  <block id="d475d3e4dc80b85f13a8b28e1542a673" category="list-text">Support Bundle erfassen und Protokollversion ausgeben</block>
+  <block id="b1e6958c58748f78509de51a7028db44" category="list-text">Bereinigung der bei Abstürzen zurückgebliebenen Dateien und Datensätze</block>
+  <block id="03b7d2cac82069733f7271ddab041179" category="list-text">Prüfen oder Reparieren des Protokolls der <block ref="3403879e8d31cb61a2232bf4a2153933" prefix=" " category="inline-code"></block>Aktionen</block>
+  <block id="ee7291736391083973dd9e9e53617bd7" category="list-text">MDS Cluster-Mitgliedschaft und Upgrades</block>
+  <block id="8213de57a2486b071781197d5d71b1aa" category="list-text">MDS-Knoten hinzufügen, evakuieren, trennen oder entfernen und Standby-Kopien anhängen</block>
+  <block id="bf17eeedc03237b5d8b483daf13455d2" category="list-text">Rollierende Upgrades und das Übertragen von Konfigurationsänderungen jeweils für einen Knoten nach dem anderen</block>
+  <block id="905699f6d4dca322036625d48020394e" category="list-text">Metadatenbesitz: wie der Namespace auf die MDS-Knoten aufgeteilt ist</block>
+  <block id="2532e7287b08b2e12940681b51836e7e" category="list-text">Teilbäume zwischen MDS-Knoten auflisten, verschieben, aufteilen und neu zuordnen sowie automatische Aufteilungsvorschläge genehmigen</block>
+  <block id="2d440028e85f3ccd4d99b66b884a7106" category="list-text">Shards neu ausbalancieren und erläutern, wo ein Pfad platziert ist</block>
+  <block id="c4d27c8eaff6edb9aac1ac66fd878ba0" category="list-text">Datenserver-Management (ONTAP Backend)</block>
+  <block id="f81448f97a4cde1c65e3849f5c219a24" category="list-text">Datenserver registrieren, entfernen, validieren und entleeren sowie ihren Status festlegen</block>
+  <block id="dd0669ff0431050853d5c9081e33a0cf" category="list-text">Kapazität prüfen, Platzierungsgewichte festlegen, Multipath-Adressen und NFS-Versionen konfigurieren und die Datenserver-Mounts auf dem MDS-Host managen</block>
+  <block id="ef8f90aa3c280ed241a1a9d0b4b078bf" category="list-text">Eigentumsmarker für Exporte beanspruchen und das Inventar der Datenserver-Hosts verwalten</block>
+  <block id="5b69d3ac793d2b847438082f30333a1c" category="list-text">Datenplatzierung und -schutz</block>
+  <block id="93ac3b6a1fb9dcf232f0e92142cf9b74" category="list-text">Ermitteln, auf welchem Datenserver eine Datei gespeichert ist, und sie anschließend verschieben, neu zuordnen oder einen Spiegel hinzufügen</block>
+  <block id="8f3fae040b4d7742eaf4e4e4b4d6bdfd" category="list-text">Spiegel auf einem Datenserver reparieren, Spiegel zwischen Datenservern verschieben und Dateien bis zur Zielanzahl von Spiegeln auffüllen</block>
+  <block id="601f040c6814a131e334030e3a687619" category="list-text">Verwalten des Pools der im Voraus erstellten Dateien</block>
+  <block id="b46b03dabe5a5adbbf02516e2bdaca9b" category="list-text">Tiering aktivieren oder deaktivieren</block>
+  <block id="92faca2d299295d8ffbe4ea7971e9487" category="list-text">Wide Striping für HPC-Pfade aktivieren oder deaktivieren</block>
+  <block id="5ff44419f5b72cb9f4bd333c31e558ad" category="list-text">Namespace-Richtlinie und Datenmanagement</block>
+  <block id="4fc493bff337414191d916435a53e931" category="list-text">Quoten festlegen</block>
+  <block id="d32f1d932550ec875807fe3e2ded9eef" category="list-text">Pfade mit Metadaten-Tags versehen und nach Tags suchen</block>
+  <block id="3fdf672c81679c560631b8eddddac6be" category="list-text">Metadatenkatalog sichern, überprüfen und wiederherstellen</block>
+  <block id="9564937f289b018bc04bcf16bdb5107c" category="list-text">Clients, Mandanten und Zusatzprozesse</block>
+  <block id="7aed893bb6a8be1e92fb82ad13bada1d" category="list-text">Ablauf von Clientsitzungen erzwingen, Client-Wiederherstellungsdatensätze bereinigen und Client-Identitätsdatensätze managen</block>
+  <block id="2f76715ed99c0063b33e69d910d36ebb" category="list-text">VIP-Routing nach der Wiederherstellung</block>
+  <block id="e436a692adbc2c7a4f790b07d7da71a7" category="list-text">Mandanten erstellen, pausieren, fortsetzen, Snapshots erstellen, wiederherstellen, migrieren und einschränken</block>
+  <block id="63998ce1e9dee19fef29de6d661ec2c5" category="list-text">Registrierung und Begrenzung der Ressourcen von Hilfsprozessen („Begleitprozessen“)</block>
+  <block id="2aae6ce14ff7e228947372877e77feb3" category="section-title">Erste Schritte mit der NDD CLI</block>
+  <block id="81cd0a80e8eecd20cd90ce825e9f9322" category="paragraph">Sie können mit wenigen grundlegenden Befehlen beginnen.</block>
+  <block id="bbe48fb854ea022537208eeeff822f91" category="paragraph-title">Über diese Aufgabe</block>
+  <block id="7b4cb99d0cb59a61a003611166ebe795" category="paragraph">Standardmäßig stellt <block ref="3403879e8d31cb61a2232bf4a2153933" prefix=" " category="inline-code"></block> eine Verbindung zum Metadatenserver auf dem lokalen Host (127.0.0.1 an Port 50051) her. Für den Zugriff auf eine andere NDD Instanz dienen die Optionen<block ref="b965328cc0f8996eac5666392711743e" prefix=" " category="inline-code"></block> mit<block ref="a138fc24830c2f73c6a7e2695ea66928" prefix=" " category="inline-code"></block>. Verwendet wird die MDS-Adresse des Hosts, nicht dessen Verwaltungsadresse.</block>
+  <block id="135b308ed83c53f1516b7c754566d1c4" category="paragraph-title">Bevor Sie beginnen</block>
+  <block id="fe2e942f98e8cef0a2041536c4f90706" category="paragraph">Sie benötigen die IP-Adresse oder den Hostnamen eines MDS-Hosts und SSH-Zugriff darauf. Außerdem benötigen Sie die entsprechenden Anmeldeinformationen, um sich als Root-Benutzer anzumelden.</block>
+  <block id="f3a29486bed19a90f2da6d007818b427" category="list-title">Schritte</block>
+  <block id="256d8fcec5220be42ad87b8faac6ee1a" category="list-text">Die Verbindung zu einem MDS-Host erfolgt über SSH.</block>
+  <block id="0aae14b1fbdfb0baf08b5a1383f534e9" category="paragraph"><block ref="a902b4c94151da1958ffc552d917b245" prefix="" category="inline-code"></block></block>
+  <block id="71b270117f3ec85dabb18d3aaaffcb56" category="list-text">Anzeige der Release- und Protokollversion.</block>
+  <block id="1a680e0bbd75e0393d991775f97ad0ff" category="paragraph"><block ref="52d4ac63ea797c5a014459ed5b628890" prefix="" category="inline-code"></block></block>
+  <block id="9fd237c0b92d4d4b290417e883e18299" category="list-text">Hilfe zu Befehlen erhalten</block>
+  <block id="894ddbbdc2dfaf1d53a6493bc878eb2c" category="paragraph">Dabei gilt, dass <block ref="0c113ca6d57519b559ba5a426be3c6b6" prefix=" " category="inline-code"></block> alle verfügbaren Befehle auflistet und <block ref="10be18b2b9f264be48f74545ea99049d" prefix=" " category="inline-code"></block> die Optionen für einen bestimmten Befehl anzeigt. Vollständige mehrteilige Befehle stehen in doppelten Anführungszeichen. Sie können auch mit <block ref="d2e408413c29fe2e6a4cad7695a52974" prefix=" " category="inline-code"></block> nach Schlüsselwörtern suchen.</block>
+  <block id="7b880dfb6ca2e23b8af6f0ff06298ae6" category="summary">Sie können mit der Nutzung von Novus beginnen, indem Sie eine NDD Systemstatusprüfung durchführen, um sicherzustellen, dass Ihr Deployment ordnungsgemäß funktioniert.</block>
+  <block id="ed5006092a1a04773e8a4eef3f0c5712" category="doc">Prüfung des Systemstatus von Novus Data Director</block>
+  <block id="a66b22ed3003e685956811fa72be2593" category="paragraph">Diese Aufgabe unterstützt Sie bei der Überprüfung des Systemstatus Ihres Novus Data Director (NDD) Deployment, damit sichergestellt ist, dass alle Komponenten ordnungsgemäß funktionieren.</block>
+  <block id="e9c302a9f2a6e13f4242407bae30f46e" category="inline-link-macro">Informationen zur Verwendung von NDD</block>
+  <block id="44ab904bdafc3ed1c3125ec5423aac41" category="paragraph">Sie sollten Zugriff auf die NDD Befehlszeilenschnittstelle haben, einschließlich der erforderlichen Berechtigungen zum Ausführen des <block ref="3403879e8d31cb61a2232bf4a2153933" prefix=" " category="inline-code"></block>Befehls. Zusätzlich empfiehlt sich die Prüfung von <block ref="6edee4663b1caa6090e0adb722cf4375" category="inline-link-macro-rx"></block>.</block>
+  <block id="b1034f759a0b4e42296fed4cdbdf8f48" category="list-text">Der allgemeine Systemstatus:</block>
+  <block id="5f950ecd91dd844e25a7bc2d84f1a156" category="paragraph"><block ref="d5cfcef631ed8f8651878310bfc6a028" prefix="" category="inline-code"></block></block>
+  <block id="576b9969a05c281adf74bbf994e41b25" category="list-text">Die Erreichbarkeit aller MDS-Knoten bestätigen:</block>
+  <block id="b50358eef78a650bac67a20e2e13ae45" category="paragraph"><block ref="a7b60b96946e34a9544f8cd07856c871" prefix="" category="inline-code"></block></block>
+  <block id="40202461fc4b6f5fbd40e5e285d39c9c" category="list-text">Liste der ONTAP Datenserver:</block>
+  <block id="ff2abb446689abe2781d8cec657d5080" category="paragraph"><block ref="917352997c9ef2e9b56ca4a4c27fe5e9" prefix="" category="inline-code"></block></block>
+  <block id="2770557a92fa714c464ef32564697b33" category="list-text">Kapazität der Datenserver:</block>
+  <block id="4dbbca50fcfdc748a9cefb42e8384fbe" category="paragraph"><block ref="f1f21ebf27841ad2bda7e171e9c5b456" prefix="" category="inline-code"></block></block>
+  <block id="eba179d8c9d70111a534444bc6305d89" category="list-text">Ausführen einer Systemstatusprüfung:</block>
+  <block id="b0d1eadaab14e5dd108bfd23ee02b0cd" category="paragraph"><block ref="8b680e0cb58afb95088dc7ba85c585f9" prefix="" category="inline-code"></block></block>
+  <block id="2aadd7d69c3f057723c064a12d99ad2b" category="list-text">Speicherort der Daten einer Datei:</block>
+  <block id="1c5da3c5ba881bc02496773f41ca78ad" category="paragraph"><block ref="078310a2e06fe5cd7d97db260f39722e" prefix="" category="inline-code"></block></block>
+  <block id="d671b37f3f24706b018b677923a9617e" category="sidebar">NetApp Novus ist eine softwaredefinierte Storage-Lösung, die speziell auf die Anforderungen von Kunden mit Exascale-Computing und KI-Fabriken im Gigawatt-Maßstab ausgelegt ist. Sie basiert auf einer Architektur auf Basis von parallel NFS (pNFS) mit ONTAP Datenservern. Novus ist primär für Cloud- und Hyperscaler-Umgebungen konzipiert; es reduziert Latenzen und Engpässe und hält GPUs ausgelastet, was Performance und Skalierbarkeit deutlich verbessert.</block>
+  <block id="121c0bcd0c9cb081cadfce0dcade3cea" category="sidebar">Novus Dokumentation</block>
+  <block id="be11c74c1dd7f307bb80183a90dc2067" category="sidebar">Los geht's</block>
+  <block id="ac413fa72b104c81e2ef5994db66f39e" category="sidebar">Novus Architektur</block>
+  <block id="5a2ebfb8baa378cfcfcba58bbb1380c2" category="sidebar">Anforderungen</block>
+  <block id="541480548707d582fc387aee6e67c721" category="sidebar">Verwendung des Novus Data Director</block>
+  <block id="54b00db9f018bf879ea1f47d640bf1ed" category="sidebar">Informationen zur Verwendung des NDD</block>
+  <block id="160a05dc04d5823e22988187806fd40e" category="sidebar">NDD Systemstatus bewerten</block>
+  <block id="bf07f432276ee2fe7e55f9ea12c2ba5a" category="sidebar">Weitere Informationen</block>
+  <block id="8fe415966f0c83729ab7f240919afd11" category="sidebar">Häufig gestellte Fragen zu Novus Systemen</block>
+  <block id="8cd58c89ff3d51a256ecfe3fe8bab20f" category="sidebar">Zusätzliche Ressourcen</block>
+  <block id="8da5571296afef0e15e9cceae16a7192" category="sidebar">Novus Dokumente</block>
+  <block id="1fe917b01f9a3f87fa2d7d3b7643fac1" category="sidebar">FAQ</block>
+  <block id="30d965eef5ba25c6b9998ae38270b43e" category="sidebar">Rechtliche Hinweise</block>
+  <block id="88b058d839a498eaab9546ac2e4f7203" category="sidebar">Informationen zu Ihrem Novus System</block>
+  <block id="2d242bb36ec91b32005f9296ff03a912" category="sidebar">Architektur</block>
+  <block id="90ea373e838ebbb127893f752d3bdee5" category="sidebar">Umgebung und Verarbeitung</block>
+  <block id="39663a86a61657cd622de3e1c05707ec" category="sidebar">Beispiel für ein Novus Deployment</block>
+  <block id="d59048f21fd887ad520398ce677be586" category="sidebar">Mehr erfahren</block>
+  <block id="7d0ee6fed10d3d4e5c9ee496729ab519" category="sidebar">Versionshinweise</block>
+  <block id="98ad55a24bfe8ea96b89a3f91b5a9b91" category="sidebar">Neuerungen in der Erstveröffentlichung</block>
+  <block id="00a527d997db989d93bacb8dc93db32f" category="sidebar">Informationen zum Novus Data Director</block>
+  <block id="92675806a6b015bb6d65be3565b9618a" category="sidebar">Systemstatus einer NDD-Instanz prüfen</block>
+</blocks>

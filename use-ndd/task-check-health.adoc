@@ -1,0 +1,47 @@
+---
+sidebar: sidebar 
+permalink: use-ndd/task-check-health.html 
+keywords: get started, cli, novus data director, ndd, health check, mds-admin 
+summary: Sie können mit der Nutzung von Novus beginnen, indem Sie eine NDD Systemstatusprüfung durchführen, um sicherzustellen, dass Ihr Deployment ordnungsgemäß funktioniert. 
+---
+= Prüfung des Systemstatus von Novus Data Director
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Sie können mit der Nutzung von Novus beginnen, indem Sie eine NDD Systemstatusprüfung durchführen, um sicherzustellen, dass Ihr Deployment ordnungsgemäß funktioniert.
+
+.Über diese Aufgabe
+Diese Aufgabe unterstützt Sie bei der Überprüfung des Systemstatus Ihres Novus Data Director (NDD) Deployment, damit sichergestellt ist, dass alle Komponenten ordnungsgemäß funktionieren.
+
+.Bevor Sie beginnen
+Sie sollten Zugriff auf die NDD Befehlszeilenschnittstelle haben, einschließlich der erforderlichen Berechtigungen zum Ausführen des  `mds-admin`Befehls. Zusätzlich empfiehlt sich die Prüfung von link:../use-ndd/learn-use-ndd.html["Informationen zur Verwendung von NDD"].
+
+.Schritte
+. Der allgemeine Systemstatus:
++
+`mds-admin status`
+
+. Die Erreichbarkeit aller MDS-Knoten bestätigen:
++
+`mds-admin cluster status`
+
+. Liste der ONTAP Datenserver:
++
+`mds-admin ds list`
+
+. Kapazität der Datenserver:
++
+`mds-admin ds capacity show`
+
+. Ausführen einer Systemstatusprüfung:
++
+`timeout 60 mds-admin doctor`
+
+. Speicherort der Daten einer Datei:
++
+`mds-admin file locate <path>`
+
+

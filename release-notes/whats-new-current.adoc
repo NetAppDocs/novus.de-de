@@ -1,0 +1,25 @@
+---
+sidebar: sidebar 
+permalink: release-notes/whats-new-current.html 
+keywords: 'novus release notes, novus what"s new' 
+summary: Informationen zu den neuen Funktionen in NetApp Novus. 
+---
+= Neuerungen in der ersten Version des Novus Storage Systems
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Informationen zu den neuen Funktionen in NetApp Novus.
+
+
+
+[[novus-initial-release]]
+== Erstveröffentlichung von Novus
+
+NetApp Novus kombiniert die Skalierbarkeit von parallelem NFS (pNFS) mit den bewährten Datenmanagementfunktionen von ONTAP und bietet so eine hochperformante Storage-Lösung für KI und andere datenintensive Workloads. Es ist auf höchste Durchsatzraten und geringe Latenz ausgelegt und erfüllt damit die Anforderungen von Kunden mit Exascale-Computing und KI-Fabriken im Gigawatt-Bereich. Die folgenden Seiten enthalten weitere Informationen zur Architektur und zu den Anforderungen an das Deployment.
+
+* link:../get-started/learn-novus.html["Informationen zu Novus"]
+* link:../get-started/requirements.html["Novus Anforderungen"]
+
