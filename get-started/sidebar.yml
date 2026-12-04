@@ -12,5 +12,7 @@ entries:
     url: "/get-started/novus-environment-processing.html"
 - title: Novus Anforderungen
   url: "/get-started/requirements.html"
+- title: Novus Mandantenfähigkeit
+  url: "/get-started/novus-multitenancy.html"
 - title: Beispiel für ein Novus Deployment
   url: "/get-started/deployment-example.html"

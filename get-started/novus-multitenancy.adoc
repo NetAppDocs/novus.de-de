@@ -1,0 +1,92 @@
+---
+sidebar: sidebar 
+permalink: get-started/novus-multitenancy.html 
+keywords: novus tenant, novus multitenancy, multitenancy 
+summary: Ein Mandant ist ein einzelner Kunde, ein Unternehmen oder ein internes Team, das zur Nutzung von Novus berechtigt ist. Ein Novus Deployment kann zur Unterstützung eines einzelnen Mandanten oder mehrerer Mandanten konfiguriert werden. Mandantenfähigkeit ist für Cloud-Anbieter und große Kunden nützlich, die verschiedene Gruppen effizient in einer physischen Umgebung hosten müssen. Alle Mandanten sind auf mehreren Ebenen isoliert, was für hohe Sicherheit und eine Trennung der Ressourcen sorgt. 
+---
+= Informationen zur Mandantenfähigkeit des Novus Storage-Systems
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Ein Mandant ist ein einzelner Kunde, ein Unternehmen oder ein internes Team, das zur Nutzung von Novus berechtigt ist. Ein Novus Deployment kann zur Unterstützung eines einzelnen Mandanten oder mehrerer Mandanten konfiguriert werden. Mandantenfähigkeit ist für Cloud-Anbieter und große Kunden nützlich, die verschiedene Gruppen effizient in einer physischen Umgebung hosten müssen. Alle Mandanten sind auf mehreren Ebenen isoliert, was für hohe Sicherheit und eine Trennung der Ressourcen sorgt.
+
+
+
+[[tenant-deployment-models]]
+== Mandanten-Deployment-Modelle
+
+Je nach Ihren Geschäftsanforderungen stehen zwei primäre Mandanten-Deployment-Modelle zur Verfügung. Diese Modelle können danach bewertet werden, welche Ressourcen dediziert oder gemeinsam genutzt werden, wie Mandantengrenzen durchgesetzt werden, wie Kapazität zugewiesen und überwacht wird und welche Ausfälle sich auf andere Mandanten auswirken können. Eine wesentliche Unterscheidung bei der Mandantenfähigkeit besteht darin, dass sich die Mandanten physische Hosts teilen, ohne Metadaten-Services oder die verteilten Metadaten-Stores gemeinsam zu nutzen.
+
+
+NOTE: Jeder Mandant wird durch eine eindeutige Kennung identifiziert. Die Mandanten-ID wird verwendet, um die Isolation durchzusetzen und Ressourcen innerhalb eines Novus Deployment zu managen.
+
+
+
+[[single-tenant-deployments]]
+=== Einzelmandanten-Deployments
+
+Im Single-Tenant-Modell nutzt der Mandant einen verteilten Metadatenspeicher und einen Satz Metadaten-Services (MDS). Dies ist die einfachste Methode, Novus einzusetzen. Der MDS verarbeitet Metadatenoperationen, und der Metadatenspeicher enthält den Metadatenkatalog des Mandanten. Jeder Service und der gesamte Katalog sind jeweils nur für einen einzelnen Mandanten zuständig, sodass Sie keine isolierten Mandanten-Stacks einsetzen, dimensionieren oder gegeneinander ausbalancieren müssen. Diese Basiskonfiguration beschreibt die Konfiguration des MDS und des Metadatenspeichers.
+
+Die mindestens erforderliche Konfiguration umfasst drei Hosts, drei Datenknoten und drei MDS Services mit drei physischen Ausfalldomänen. Jede Domäne betreibt einen Datenknoten des Metadatenspeichers und einen MDS Service. Der Metadatenspeicher verwaltet drei Kopien jedes Fragments in einer einzigen Knotengruppe, und sein Verwaltungsservice läuft auf einem der drei Hosts zusammen mit den anderen Services. Eine Ausfalldomäne kann ein Bare Metal-Server oder eine virtuelle Maschine auf einem eigenen physischen Server sein; drei virtuelle Maschinen auf einem physischen Server bieten diese Trennung nicht. Diese Konfiguration toleriert den Ausfall eines Hosts und hält zwei Replikate des Metadatenspeichers und zwei MDS Services verfügbar.
+
+
+
+[[multitenant-deployments]]
+=== Mandantenfähige Deployments
+
+Im mandantenfähigen Novus Deployment-Modell teilen sich mehrere Mandanten eine Storage-Umgebung aus mindestens drei dedizierten Bare Metal-MDS-Hosts. Jedem Mandanten wird auf jedem Host ein eigener Software-Stack zugewiesen. Dieser Stack umfasst einen Metadaten-Service, ein Gateway zum Metadaten-Store und einen Datenknoten des eigenen verteilten Metadaten-Stores des Mandanten. Der Metadaten-Store jedes Mandanten erstreckt sich über alle drei Hosts; zwischen Mandanten werden keine Gateway- oder Datenbankprozesse gemeinsam genutzt. Dies ist eine prozessnative Mandantenfähigkeit, bei der nicht jeder Mandant eine dedizierte virtuelle Maschine erhält.
+
+Die Netzwerktrennung beginnt mit einem dedizierten Linux Netzwerk Namespace und VLAN für jeden Mandanten-Stack. Das Netzwerk-Fabric ordnet jedes VLAN seiner eigenen Weiterleitungsdomäne (VNI und VRF) zu. Mandanten können daher überlappende IP-Subnetze verwenden und die Adressen und Ports der Metadatenspeicherknoten konfliktfrei wiederverwenden. Jeder Mandant verfügt über eine stabile virtuelle IP-Adresse (VIP) des BGP-Service. Eine Replik kündigt diese Adresse nur dann an, wenn ihr Metadaten-Service, Gateway und Metadatenspeicherpfad vollständig bereit sind. Zwei Mandanten können dieselbe virtuelle IP-Adresse nur dann verwenden, wenn sie unterschiedliche NFS-Ports nutzen. Sobald der MDS ein Dateilayout zurückgibt, werden große Datenmengen direkt zwischen dem Client und den ONTAP Datenserver-Schnittstellen des Mandanten übertragen. Sie werden nicht über den MDS geleitet.
+
+Die gemeinsame Nutzung von Hosts erfordert eine sorgfältige Kapazitätsplanung und ein Verständnis des gemeinsamen Ausfallrisikos. Jeder Mandant benötigt ausreichend CPU und Arbeitsspeicher für seinen Metadaten-Service, sein Gateway und seinen Datenknoten, und bei der Platzierung müssen diese Mindestwerte zusätzlich zum Host-Overhead erhalten bleiben. Ein Fehler oder eine Katalogoperation in den Prozessen eines Mandanten beschränkt sich im Allgemeinen auf diesen Mandanten. Ein Hostausfall hingegen führt dazu, dass bei jedem Mandanten auf diesem Host eine MDS-Replik und ein Datenknoten wegfallen. Die Mandanten-Stacks nutzen einen gemeinsamen Host-Kernel, daher ist diese Isolation nicht so stark wie die Sicherheitsgrenze einer virtuellen Maschine.
+
+
+
+[[benefit-of-using-multitenancy]]
+== Vorteil der Nutzung von Mandantenfähigkeit
+
+Die Novus Mandantenfähigkeit ermöglicht es einem Anbieter, mehrere Kunden auf einer gemeinsam genutzten Infrastruktur zu bedienen und dabei separate Mandanten-Services, Netzwerke, Metadatenspeicher und Storage-Ressourcen aufrechtzuerhalten. Die Nutzung der Mandantenfähigkeit bietet mehrere Vorteile.
+
+Effiziente Nutzung der Infrastruktur:: Mehrere Mandanten können dieselben physischen MDS-Hosts gemeinsam nutzen, anstatt für jeden Kunden eine separate Hostflotte zu benötigen. Dadurch lassen sich ungenutzte Kapazitäten und Kosten reduzieren und gleichzeitig die Gesamteffizienz der Infrastruktur verbessern.
+Unabhängige Metadaten und Netzwerkgrenzen:: Jeder Mandant verwendet für seinen Metadatenspeicher separate verschlüsselte Volumes und Schlüssel, anstatt eine Datenbank oder Metadatenverschlüsselungsdomäne mit anderen Mandanten zu teilen. Dadurch können Metadatenschutz- und Schlüsselaustauschvorgänge innerhalb des Bereichs des zugehörigen Mandanten gemanagt werden.
+Mandantenbezogene Wartung und Wiederherstellung:: Separate Metadatenspeicher ermöglichen es, Sicherungs-, Wiederherstellungs- und Katalogverwaltungsvorgänge gezielt für einen einzelnen Mandanten durchzuführen. Mandantenspezifische Serviceausfälle und Wartungsarbeiten haben daher geringere Auswirkungen als Vorgänge an einer kundenübergreifend genutzten Datenbank, obwohl Ausfälle physischer Hosts weiterhin mandantenübergreifende Ereignisse darstellen.
+An Kundenbedürfnissen ausgerichtete Ressourcenzuweisung:: Anbieter können die Kapazität der Metadatenverarbeitung und den Katalogspeicher für jeden Mandanten dimensionieren und CPU-, Speicher- und Aufgabenlimits auf dessen MDS- und Datenbankprozesse anwenden. Diese Steuerungsmöglichkeiten helfen beim Managen konkurrierender Workloads auf gemeinsam genutzten Hosts; Datenvolumen-Durchsatz und IOPS werden separat über ONTAP QoS gesteuert.
+
+
+
+
+[[enforcing-multitenancy-through-isolation]]
+== Mandantenfähigkeit durch Isolierung erzwingen
+
+Novus implementiert Mandantenfähigkeit durch Ressourcenisolation. Jeder Mandant läuft in einer eigenen, separaten Umgebung mit definierten Grenzen, um die Ressourcen und Operationen jedes Mandanten von anderen zu isolieren, selbst wenn die Mandanten dieselben zugrunde liegenden Hosts nutzen.
+
+[cols="1,5"]
+|===
+| Schicht | Isolationsmechanismus 
+
+
+| Netzwerk | Jeder Mandant erhält sein eigenes VLAN, das der Switch einem dedizierten VNI und VRF zuordnet, sowie eine eigene stabile virtuelle BGP-IP-Adresse für den Service. Eine Replik kündigt diese Adresse erst an, wenn ihr Metadatendienst, Gateway und der Pfad des verteilten Metadatenspeichers bereit sind. Auf der Datenserverseite verfügt jeder Mandant ebenfalls über einen eigenen ONTAP IPspace, ein eigenes VLAN und eigene Daten-LIFs, sodass Mandanten überlappende Präfixe und wiederholte Adressen ohne Konflikte verwenden können. Nachdem der MDS ein Layout zurückgegeben hat, lesen und schreiben Clients direkt auf die Daten-LIFs im selben Mandantennetzwerk, sodass sich der MDS nicht im Datenpfad für Massendaten befindet. 
+
+
+| Metadaten | Jeder Mandant verfügt über einen eigenen pNFS v4.2-Endpunkt und einen verteilten Metadatenspeicher; diese laufen gemeinsam in einem dedizierten Linux-Netzwerk-Namespace, und der Root-Namespace des Hosts enthält nur die Management- und Storage-Anbindung. Jeder Mandanten-Stack läuft unter einer eigenen Service-Identität, und der Metadaten-Service erreicht sein Gateway über einen mandantenspezifischen lokalen Socket, den das Gateway anhand dieser Identität verifiziert. 
+
+
+| Daten | Jeder Mandant verfügt über eine eigene dedizierte ONTAP SVM mit eigenem IPspace, VLAN, LIFs, eigener Exportrichtlinie und eigenem Volume, sodass keine Mandantendaten in Objekten anderer Mandanten gespeichert oder von diesen bereitgestellt werden. Während der Einrichtung mountet der MDS jeden Datenserver über NFSv3, sodass die Exportrichtlinie NFSv3 von den Mandantenadressen der MDS Heads zulassen muss. Jeder Namespace verwendet ein neues, leeres Volume, das der MDS mit einem Test-Mount und einem Test-Schreibvorgang prüft. 
+
+
+| Verschlüsselung | Die Mandantendaten werden mit selbstverschlüsselnden Laufwerken und mandantengranularer Volumenverschlüsselung unter mandantenspezifischen Schlüsseln verschlüsselt. Laufwerks- und Volumenschlüssel können über KMIP in einem externen Schlüsselmanager gespeichert werden. Jeder Host verfügt außerdem über ein LUKS2-logisches Volumen (dm-crypt, AES-XTS) pro Mandant für die Daten des verteilten Metadatenspeichers dieses Mandanten. Jedes Volumen besitzt einen eigenen Zufallsschlüssel, der über TPM 2.0 oder eine Root-Disk-Schlüsseldatei entsperrt wird, und der MDS startet erst, nachdem das Volumen entsperrt und gemountet wurde. 
+
+
+| Identität | Jeder Mandant kann seinen eigenen Identitätsanbieter verwenden, beispielsweise einen auf OIDC basierenden. Dadurch bleibt die Authentifizierung für jeden Mandanten getrennt, sodass die Benutzer und Anmeldeinformationen eines Mandanten nicht mit denen eines anderen Mandanten geteilt oder über diesen verwaltet werden. 
+|===
+
+
+[[illustration-of-a-novus-multitenant-deployment]]
+== Abbildung eines mandantenfähigen Novus Deployment
+
+Die folgende Abbildung veranschaulicht ein typisches mandantenfähiges Novus Deployment. Drei Mandanten sind logisch getrennt, teilen sich aber dieselbe physische Infrastruktur.
+
+image:novus-multitenancy.png["Novus Mandantenfähigkeit"]
