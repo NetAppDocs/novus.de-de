@@ -1,0 +1,140 @@
+---
+sidebar: sidebar 
+permalink: install-a90-novus/install-network-reqs.html 
+keywords: aff a90 for netapp novus, novus, network requirements, hps network, high-performance storage, front-end switches, roce, vlan, mtu, bgp, data director 
+summary: Netzwerkinformationen sind zu erfassen, und es ist zu bestätigen, dass Ihre Anforderungen an das HPS Netzwerk, den NDD Server, den Zugriff und die Verkabelung erfüllt sind, bevor ein AFF A90 für das NetApp Novus Storage-System installiert wird. 
+---
+= Netzwerkanforderungen für Ihr AFF A90 für das NetApp Novus Storage-System
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ../media/
+
+
+[role="lead"]
+Die erforderlichen Informationen für jedes Netzwerk, das Sie mit Ihrem AFF A90 für NetApp Novus Storage-System verbinden, sollten erfasst werden, und Ihr High-Performance Storage (HPS)-Netzwerk sollte die Anforderungen für den RDMA-Datenverkehr erfüllen.
+
+Ihr Netzwerkadministrator muss die Switch-Konfiguration, VLANs, Routen, Zugriffskontrolllisten (ACLs) und BGP-Peers abschließen, bevor Sie NetApp Novus einsetzen. Das Deployment von NetApp Novus konfiguriert Ihre Switches nicht.
+
+
+
+[[gather-network-information]]
+== Erfassen von Netzwerkinformationen
+
+Bevor Sie Ihr AFF A90 für das NetApp Novus Storage-System installieren, sollten Sie die erforderlichen Netzwerkinformationen zusammenstellen.
+
+* Node-Management-IP-Adressen (eine pro Controller) und die Anmeldeinformationen für die Controller
++
+Die IP-Adresse für die Knotenverwaltung wird zugewiesen, wenn Sie link:install-power-hardware.html#step-5-prepare-for-the-netapp-novus-deployment["Vorbereitung auf das NetApp Novus Deployment"]. Die Controller werden über den Ethernet-Serviceport (Schraubenschlüssel-Symbol) gemanagt. Für beide Controller eines HA-Paars sind dieselben Anmeldeinformationen zu verwenden.
+
++
+In der  https://hwu.netapp.com["Hardware Universe"^]sind die neuesten Informationen verfügbar.
+
+* CIDR des Managementnetzwerks und IP-Adresse des Gateways
+* IP-Adresse für das Cluster-Management für jedes HA-Paar
++
+Die Cluster-Management-IP-Adresse ist eine eindeutige IP-Adresse für die Cluster-Managementoberfläche, die der Clusteradministrator verwendet, um auf die Admin-Storage-VM zuzugreifen und den Cluster zu managen. Diese IP-Adresse erhalten Sie von dem Administrator, der in Ihrem Unternehmen für die Zuweisung von IP-Adressen verantwortlich ist.
+
+* Management-IP-Adressen für jeden der drei Novus Data Director (NDD)-Server und für alle zugehörigen Switches.
+* Daten-IP-Adressen
++
+Jede logische Schnittstelle für Daten (LIF) benötigt eine eindeutige IP-Adresse. Standardmäßig verfügt jede Tenant Storage VM über eine Daten-LIF an Port e8a und eine Daten-LIF an Port e11a.
+
+* Mandanten-VLAN-ID, Daten-Subnetz-CIDR, Gateway und alle statischen Routen
++
+Für jeden Mandanten und jeden ONTAP Cluster sollten ein eigenes Daten-VLAN, Subnetz und Gateway verwendet werden. Die Datenports des Clusters sollten dasselbe VLAN nutzen. Die Layer-2-Broadcast-Domäne sollte auf beiden Controllern des HA-Paares identisch sein, damit LIFs ein Failover durchführen können.
+
+* DNS-Domänennamen
+* IP-Adressen von DNS-Namensservern
+* NTP-Server-IP-Adressen
+
+
+
+
+[[network-requirements-for-the-hps-network]]
+== Netzwerkanforderungen für das HPS-Netzwerk
+
+Das HPS Netzwerk transportiert den Datenverkehr zwischen Ihren Clients, den NDD Servern und den Storage-System-Controllern. Die beiden Frontend Switches sind die Storage-seitigen Leaf-Switches des HPS Netzwerks, und Sie verbinden jeden Controller mit beiden. Das Storage-System unterstützt alle kompatiblen 100G/400G Frontend Switches. Informationen zu den Installationsschritten für die Switches enthält link:install-hardware.html["Die Installation der Frontend-Switches und von AFF A90 für NetApp Novus Hardware erfolgt in einem Schrank oder Rack"].
+
+Es muss sichergestellt sein, dass das HPS-Netzwerk die folgenden Anforderungen erfüllt:
+
+* Das Netzwerk muss 400GbE-Verbindungen für die Controller-Datenports (e8a und e11a) unterstützen.
+* Das Netzwerk muss RoCEv2 durchgängig zwischen Ihren Clients und den Datenschnittstellen des Storage-Systems unterstützen.
+* Priority Flow Control (PFC) und Explicit Congestion Notification (ECN) müssen im gesamten Fabric einheitlich konfiguriert werden.
++
+Standardmäßig verwenden die Controller-Datenports e8a und e11a die PFC-Flusssteuerung auf der PFC-Warteschlange 3.
+
+* Der gesamte Netzwerkpfad muss die standardmäßige ONTAP-Daten-MTU von 9000 Bytes sowie jeglichen Kapselungs-Overhead unterstützen.
+* Das Netzwerk muss nicht überbuchte RDMA-Bandbreite bereitstellen.
+* Die Ports e8a und e11a dürfen nicht als Schnittstellengruppe oder LACP-Bond konfiguriert werden. NFSv3 über RDMA wird auf gebündelten Ports nicht unterstützt.
+* Ihre Clients müssen sowohl die NDD-Dienstadresse als auch die Daten-LIFs des Storage-Systems erreichen können. Da Clients Dateidaten direkt auf den ONTAP-Datenservern lesen und schreiben, ist der Zugriff auf die NDD allein nicht ausreichend.
+
+
+
+
+[[network-requirements-for-the-ndd-servers]]
+== Netzwerkanforderungen für die NDD Server
+
+Die NDD-Server sind separate Server, die den Metadatendienst ausführen. Sie oder Ihr Partner stellen sie bereit. Sie sind nicht Teil des AFF A90 für NetApp Novus Storage-System und sind nicht der Deployment-Host. Die NDD-Server werden separat installiert und konfiguriert, daher sind in diesem Abschnitt nur die Voraussetzungen für die NDD-Server aufgeführt. Die NDD-Server müssen die folgenden Anforderungen erfüllen:
+
+* Für jedes Novus Deployment müssen mindestens drei NDD-Server vorhanden sein. Drei NDD-Server unterstützen mindestens ein HA-Paar, sodass nicht drei Server pro Controller erforderlich sind.
+* Die drei NDD-Server müssen sich in drei separaten Ausfalldomänen befinden.
+* Die NDD Server müssen x86 Server sein, die den Spezifikationen von NetApp entsprechen. Für den Produktivbetrieb werden Bare Metal Server empfohlen. Virtuelle Maschinen erfordern die Genehmigung von NetApp.
+* Jeder NDD-Server muss über zwei 400GbE-Netzwerkschnittstellenkarten (NICs) mit OSFP-Anschlüssen verfügen.
+* Auf jedem NDD-Server muss RHEL 9.8 ausgeführt werden. Vor dem Deployment von NetApp Novus müssen auf jedem NDD-Server das Betriebssystem installiert und das Host Networking konfiguriert sein.
+
+
+Vor der Bestellung der Server ist mit Ihrem NetApp Account-Team das Servermodell, die CPU-Konfiguration, die Firmware, die NICs und die Dimensionierung zu bestätigen.
+
+Für die drei physischen NDD Server sind die folgenden Informationen zu erfassen:
+
+* Ein /31 Punkt-zu-Punkt-Präfix für jede eBGP-Peering-Sitzung zwischen einem NDD-Server und dem Switch.
+* Eine Anycast Virtual IP-Adresse (VIP) eines NDD Service, die als /32-Präfix angekündigt wird.
+* Die lokalen und Peer-IP-Adressen, die lokalen und Peer-AS-Nummern, die VLAN-Informationen und die BFD-Einstellungen für jeden BGP-Peer.
+
+
+
+
+[[access-requirements]]
+== Zugangsvoraussetzungen
+
+Der Deployment-Host und die Novus Kontrollebene sind unterschiedliche Komponenten mit unterschiedlichen Zugriffsanforderungen.
+
+Deployment-Host:: Der Linux-Rechner, der die Deployment-Skripte, Konfigurationsdateien, Pakete und Tools enthält. Von diesem Host aus führen Sie das Deployment durch. Zuerst setzt er das AFF A90 für das NetApp Novus Storage-System ein und anschließend die NDD-Server. Die Deployment-Skripte erfordern Python 3.10 oder höher.
+Novus Kontrollebene:: Die Managementsoftware koordiniert Novus Inventarisierung, Ressourcenplatzierung und Provisionierung über AFF A90 für NetApp Novus Storage-Systeme und die NDD-Server. Die Novus Kontrollebene ist nicht die Routing-Kontrollebene Ihrer Spine-Leaf-Switches. Die Zugriffsanforderungen für die Kontrollebene gelten nur, wenn Sie die Novus Kontrollebene verwenden.
+
+
+Es muss sichergestellt sein, dass der Deployment-Host über die folgenden Zugriffe verfügt:
+
+* Sie benötigen Zugriff auf die Managementoberflächen aller Controller, einschließlich der Node-Management-Adressen und, nach der Clustererstellung, der Cluster-Management-Adresse jedes HA-Paars. Außerdem benötigen Sie gültige ONTAP Administratoranmeldedaten.
+* Die Daten-LIF-Adressen des Storage-Systems. Das Deployment verwendet diese Adressen, um die NFS-Exportstandorte (`<data-LIF-IP>:/<volume>` in der NDD Deployment-Konfiguration zu definieren.
+* Netzwerkzugriff auf die Daten-LIF-Adressen. Managementzugriff allein genügt nicht.
+* SSH-Zugriff auf alle drei NDD-Server (standardmäßig TCP-Port 22). Das Konto muss über die Berechtigung verfügen, Pakete zu installieren und den lokalen Storage ohne zusätzliche Passwortabfrage zu konfigurieren.
+
+
+Wenn Sie die Novus Kontrollebene verwenden, muss sie über die folgenden Zugriffsrechte verfügen:
+
+* Zugriff auf die Cluster Managementoberfläche jedes HA-Paares über HTTPS (TCP-Port 443).
+* Zugriff auf die Managementoberflächen der NDD-Server über SSH (standardmäßig TCP-Port 22).
+
+
+Es muss sichergestellt sein, dass auch die folgenden Zugriffe verfügbar sind:
+
+* Jeder NDD-Server kann jedes Daten-LIF des Storage-Systems über TCP-Port 2049 erreichen. Die NDD-Server testen die NFS-Exporte, überprüfen den Schreibzugriff und registrieren die Volumes als Datenspeicher.
+* Die NDD Software verwendet die TCP-Ports 2049, 50051 und 1186.
+* Clients und die NDD-Server können auf die NFS-over-RDMA-Services auf den Daten-LIFs des AFF A90 für das NetApp Novus Storage-System zugreifen. Mandantenbezogene Exportrichtlinien dienen der Isolierung des Mandantenzugriffs.
+
+
+
+
+[[cabling-requirements]]
+== Verkabelungsanforderungen
+
+* Sie verfügen über die geeignete Anzahl und Art von Kabeln und Kabelverbindern für Ihr Storage-System und Ihre Frontend-Switches. Weitere Informationen finden Sie unter  https://hwu.netapp.com["Hardware Universe"^].
+* Sie verfügen über die passenden 400GbE-Kabel für die Verbindungen zwischen den Controllern und den Frontend-Switches. Die Transceiver und das Kabel an beiden Enden jeder Verbindung müssen miteinander kompatibel sein und vom Switch-Hersteller unterstützt werden.
+
+
+.Was kommt als Nächstes?
+Nach Prüfung der Netzwerkanforderungen link:install-cable.html["Verkabelung der Controller für Ihr AFF A90 für das NetApp Novus Storage-System"].

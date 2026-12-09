@@ -1,0 +1,94 @@
+---
+sidebar: sidebar 
+permalink: administer/manage-a90-systems.html 
+keywords: novus, deploy manager, aff a90, ontap data server, add, view, remove, inventory 
+summary: Mit Novus Deploy Manager können Sie AFF A90 für NetApp Novus Systeme hinzufügen, anzeigen und entfernen, sodass Sie die Storage Kapazität und Performance eines Novus Clusters erweitern und aufrechterhalten können. 
+---
+= AFF A90 für NetApp Novus Systeme verwalten
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Im Novus Deploy Manager lassen sich AFF A90 für NetApp Novus Systeme anzeigen, hinzufügen oder entfernen, um die Storage Kapazität und Performance eines Novus Clusters zu erweitern und aufrechtzuerhalten.
+
+.Bevor Sie beginnen
+* Sie sind bei Novus Deploy Manager angemeldet.
+* Der Novus Cluster ist bereits in Betrieb.
+
+
+
+
+[[view-aff-a90-for-netapp-novus-systems]]
+== AFF A90 für NetApp Novus Systeme anzeigen
+
+Die in Ihrem Novus Cluster eingesetzten Systeme und die für jedes System gespeicherte Konfiguration.
+
+.Schritte
+. Die Auswahl erfolgt über *ONTAP Data Servers*.
++
+Die Seite enthält alle Cluster mit Clustername, Cluster Management IP, Knoten Management IPs, Storage VMs, Daten LIF IPs, Protokoll und Status.
+
+. Die gespeicherte Konfiguration eines Systems wird angezeigt, wenn der Cluster-Name ausgewählt wird.
+
+
+
+
+[[add-an-aff-a90-for-netapp-novus-ha-pair]]
+== AFF A90 für NetApp Novus HA-Paar hinzufügen
+
+Durch das Hinzufügen eines HA-Paares werden die Storage- und Performance-Kapazität Ihres Novus Clusters erweitert. Jedes hinzugefügte Paar erscheint auf der Seite Storage in einer eigenen Zeile.
+
+
+NOTE: Der Novus Deploy Manager kann einem bereits bereitgestellten AFF A90 for NetApp Novus cluster keinen Knoten und kein weiteres HA-Paar hinzufügen. *Deploy Cluster* erstellt ein separates Zwei-Knoten-System, und *Use Existing Cluster* konfiguriert Storage auf einem bereits ausgeführten Paar. Keine der beiden Aktionen fügt diesem Cluster ein neues Paar hinzu.
+
+.Schritte
+. Sie können *ONTAP Data Servers* und anschließend *Deploy Cluster* auswählen.
+. Die Option *Manuelle Eingabe* auswählen.
++
+Falls Sie eine CSV- oder JSON-Datei mit den erforderlichen Informationen vorbereitet haben, können Sie optional *CSV oder JSON hochladen* auswählen.
+
+. Auszuwählen ist die *Anzahl der Cluster*, die hinzugefügt werden soll.
++
+Jeder Cluster kann ein einzelnes HA-Paar enthalten.
+
+. Zuerst erfolgt die Auswahl von *Details hinzufügen*, anschließend die von *Clusterdetails*.
+. Es ist sicherzustellen, dass *Vorhandenen Cluster verwenden* nicht ausgewählt ist; anschließend ist ein Clustername einzugeben.
++
+Jeder Clustername muss eindeutig sein.
+
+. Einzugeben sind die Cluster-IP-Adresse, das Management-Subnetz, das Management-Gateway, die DNS-Domänen und die Nameserver.
+. Über *Lizenzdatei auswählen* können Sie Lizenzen hinzufügen.
+. Anschließend werden unter *Node details* die Management-IP-Adresse und die Seriennummer für beide Knoten eingegeben.
+. Nach Auswahl von *Anmeldeinformationen* geben Sie dann Ihren ONTAP Admin-Benutzernamen und Ihr Passwort ein.
+. *Aggregatdetails* wird ausgewählt, anschließend werden das Aggregat für jeden Knoten und der RAID-Typ eingegeben.
+. Wenn Sie einen Verschlüsselungsschlüsselmanager konfigurieren möchten, können Sie *Verschlüsselung* und anschließend den Onboard Key Manager (OKM) oder einen externen Schlüsselmanager (KIMP) auswählen.
+. Als Nächstes folgt die Auswahl von *Tenant* sowie die Eingabe der erforderlichen Mandanteninformationen.
+. *Cluster hinzufügen* auswählen.
+. Nach Auswahl von *Validate network* wird anschließend *Review and deploy* abgeschlossen.
+. Zum Hinzufügen eines weiteren HA-Paars werden diese Schritte wiederholt.
+
+
+.Ergebnis
+Nach Abschluss des Deployment erscheint das HA-Paar als neue Zeile auf der Storage-Seite mit seiner Cluster-Management-IP, den Node-Management-IPs und den Daten-LIF-IPs. Wenn das Deployment fehlschlägt, lautet der Status „Failed“, und im Fortschrittsdialog wird der Schritt angezeigt, bei dem der Fehler aufgetreten ist.
+
+
+
+[[remove-an-aff-a90-for-netapp-novus-system-from-novus-deploy-manager]]
+== Entfernen eines AFF A90 für das NetApp Novus System aus dem Novus Deploy Manager
+
+Das Entfernen eines Systems löscht dessen Eintrag im Novus Deploy Manager. Das System selbst bleibt unverändert.
+
+
+NOTE: Die Löschfunktion entfernt die Zeile nur aus dem Novus Deploy Manager. Dadurch wird das HA-Paar nicht aus dem Novus Cluster entfernt.
+
+.Bevor Sie beginnen
+Es muss sichergestellt sein, dass kein Novus Data Director das System verwendet. Novus Deploy Manager weigert sich, ein System zu löschen, das noch von einem Novus Data Director Deployment verwendet wird.
+
+.Schritte
+. Öffnen von *ONTAP Data Servers*.
+. Die Zeile des Systems, das entfernt werden soll, auswählen.
+. Wählen Sie *Delete*.
+

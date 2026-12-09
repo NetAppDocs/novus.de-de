@@ -1,0 +1,115 @@
+---
+sidebar: sidebar 
+permalink: deploy/deploy-config-ods.html 
+keywords: novus, deploy manager, ontap data servers, deploy cluster, cluster configuration, aggregates, tenants, svm 
+summary: 'Sie verwenden Novus Deploy Manager, um ein AFF A90 for Novus HA pair als ONTAP Zwei-Node-Cluster zu konfigurieren und einzusetzen, einschließlich der Datenaggregate, des Netzwerks und des Mandanten-Storage. Sie müssen mindestens einen ONTAP Cluster konfigurieren, bevor Sie die Novus Data Director (NDD) Server einsetzen, da die erstellten Volumes für das NDD Deployment erforderlich sind.' 
+---
+= Konfiguration eines AFF A90 für einen Novus ONTAP Datenserver-Cluster
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Sie verwenden Novus Deploy Manager, um ein AFF A90 for Novus HA pair als ONTAP Zwei-Node-Cluster zu konfigurieren und einzusetzen, einschließlich der Datenaggregate, des Netzwerks und des Mandanten-Storage. Sie müssen mindestens einen ONTAP Cluster konfigurieren, bevor Sie die Novus Data Director (NDD) Server einsetzen, da die erstellten Volumes für das NDD Deployment erforderlich sind.
+
+.Über diese Aufgabe
+Sie konfigurieren ein HA-Paar als einen einzelnen ONTAP Cluster. Bei der Konfiguration von mehr als einem Cluster sind die Schritte für jedes HA-Paar abzuschließen. Der Deploy Manager führt für jeden AFF A90 for Novus Cluster die folgenden Aufgaben aus:
+
+* Erstellt das HA-Paar als Zwei-Node-Cluster
+* Anwendung der erforderlichen Boot-Argumente
+* Erstellt die Datenaggregate und RAID-Gruppen
+* Konfiguriert die Netzwerkports, VLANs, IPspaces und Broadcast-Domänen
+* Erstellt für jeden Mandanten eine Storage VM und konfiguriert den NFS-Service
+* Wenn Sie die Verschlüsselung aktivieren, installiert das System die Zertifikate und aktiviert das externe Schlüsselmanagement für jede Storage VM.
+* Erstellt die Datennetzwerkschnittstellen, Exportrichtlinien und statischen Routen
+* Erstellt die FlexVol Volumes und schaltet sie online
+
+
+Der Deploy Manager prüft Ihre Eingaben, bevor er Systemänderungen vornimmt. Wenn Sie das Deployment nach der Behebung eines Problems stoppen und neu starten, werden die bereits abgeschlossenen Schritte als abgeschlossen angezeigt.
+
+.Bevor Sie beginnen
+Voraussetzung ist, dass Sie die Vorbereitungen xref:./learn-deploy.adoc[Informationen zum Deployment von Novus] für die AFF A90 für Novus-Hardware sowie Netzwerk- und Standortinformationen abgeschlossen haben. Zusätzlich benötigen Sie Folgendes:
+
+* Deploy Manager ist installiert und läuft. Weitere Informationen hierzu finden Sie in xref:./deploy-install.adoc[Installation und Start von Novus Deploy Manager].
+* Die Adresse des Deploy Manager und die Anmeldeinformationen eines Benutzers, der sich anmelden kann.
+* Ein Clustername, der im Deploy Manager noch nicht verwendet wird. Ein doppelter Clustername wird abgelehnt.
+* Die Details zu den einzelnen Abschnitten des Clusterfensters: Clusterdetails, Knotendetails, Anmeldeinformationen, Details zum Datenaggregat, Verschlüsselung und Mandanten.
+* Wenn Sie die Verschlüsselung aktivieren möchten, benötigen Sie das SVM-Clientzertifikat, das CA-Zertifikat des Key Management Interoperability Protocol (KMIP)-Servers und die Liste der Schlüsselserver für jeden Mandanten.
+
+
+.Schritte
+. In einem Browser zum Deploy Manager navigieren und anmelden:
++
+`\https://<FQDN_OR_IPADDR>:5011`
+
+. Im linken Navigationsbereich erfolgt die Auswahl von *ONTAP Data Servers*.
+. Auf der rechten Seite der Seite steht *Cluster bereitstellen* zur Auswahl.
+. Hier wird die Anzahl der Cluster festgelegt, die für Ihre Umgebung konfiguriert werden sollen.
++
+Ein neues Cluster erscheint in der Liste.
+
+. Neben dem neuen Clusternamen erfolgt die Auswahl von *Details hinzufügen*.
++
+Es öffnet sich ein Popup-Fenster mit mehreren Dropdown-Konfigurationsabschnitten.
+
+. In jedem Abschnitt werden die Informationen ergänzt, die Sie bereits vorbereitet und zusammengestellt haben:
++
+[cols="1,3"]
+|===
+| Abschnitt | Was Sie bereitstellen 
+
+
+| Cluster-Details | Der Clustername, die Cluster-Management-IP-Adresse, die Netzmaske und das Gateway, die DNS-Domäne und -Server, die NTP-Server, die Datennetzwerk-Netzmaske und das Gateway sowie der Pfad zur ONTAP-Lizenzdatei auf dem Deployment-Host. 
+
+
+| Knotendetails | Die Management-IP-Adresse und die Hardware-Seriennummer jedes Knotens. Deploy Manager verwendet die Seriennummern, um die Knoten im HA-Paar zu identifizieren. 
+
+
+| Anmeldeinformationen | Das ONTAP Administratorkonto, das für einen neuen Cluster  `admin` eingerichtet werden muss, und das zugehörige Passwort. Das Passwort muss mindestens acht Zeichen lang sein. 
+
+
+| Details zum Aggregat | Die Einstellungen für das Datenaggregat auf jedem Knoten. 
+
+
+| Verschlüsselung | Ob die Volume-Verschlüsselung aktiviert werden soll. Wenn sie aktiviert wird, sind die Zertifikate und Schlüsselserver erforderlich. 
+
+
+| Mandanten | Für jeden Mandanten: Mandantenname, Name der Storage-VM, Lese- und Schreibdurchsatz, Kapazität, Datenports und Datennetzwerk-IP-Adressen. 
+|===
++
+Vor dem Fortfahren sollte bei jeder Adressprüfung ein grünes Häkchen angezeigt werden. Ein grünes Häkchen bestätigt, dass die Adresse verfügbar ist.
+
+. Falls Ihre Konfiguration dies erfordert, sollten Sie die Option zum Identifizieren der Datenports auswählen und die von Deploy Manager identifizierten Ports überprüfen.
+. Optional: Mit *Netzwerk validieren* lassen sich die Netzwerkeinstellungen für ein neues HA-Paar vor dem Deployment überprüfen.
+. *Cluster hinzufügen* auswählen.
++
+Der Cluster erscheint in der Liste, und sein Status zeigt an, dass er zur Überprüfung bereit ist.
+
+. Prüfen der Clusterdetails.
++
+Zum Ändern eines Werts können Sie *Details bearbeiten* auswählen. Sie können die Details nur bearbeiten, solange das Deployment noch nicht begonnen hat und nicht ausgeführt wird.
+
+. Optional steht *Testlauf* zur Verfügung, um das Deployment zu validieren, ohne das System zu ändern.
++
+Vor dem Fortfahren sollten alle vom Deploy Manager gemeldeten Fehler behoben sein.
+
+. *Cluster einsetzen* auswählen.
+. Im Deployment-Fenster lässt sich der Fortschritt überwachen.
++
+Das Fenster listet jeden Schritt während der Ausführung auf. Deploy Manager validiert zunächst das Deployment, erstellt dann den Cluster, legt die Startargumente fest, bereitet die Netzwerkports vor, erstellt die Managementoberfläche und die Standardroute, konfiguriert DNS, NTP und Lizenzen, erstellt die Datenaggregate und provisioniert jeden Mandanten.
+
++
+Der Deploy Manager startet jeden Knoten einzeln neu, um die Startargumente anzuwenden. Dies ist zu erwarten, und das Deployment wird automatisch fortgesetzt.
+
+. Nach Abschluss des Deployments erfolgt die Überprüfung des Ergebnisses.
++
+Bei Erfolg wird das Bereitstellungsfenster automatisch geschlossen, und der Cluster erscheint in der Inventartabelle auf der Seite *ONTAP Data Servers* mit dem Status *Ready*.
+
++
+Wenn das Deployment fehlschlägt, lautet der Status *Failed*, und im Fortschrittsfenster wird der Schritt angezeigt, der fehlgeschlagen ist. Nach Behebung der Ursache lässt sich das Deployment erneut ausführen. Bereits abgeschlossene Schritte werden nicht wiederholt.
+
+
+
+.Was kommt als Nächstes
+Nachdem alle ONTAP Cluster den Status *Ready* anzeigen, können Sie die NDD Server einsetzen. Deploy Manager konfiguriert AutoSupport nicht für nächtliche und wöchentliche Übertragungen an NetApp. AutoSupport sollte nach Abschluss des Deployments separat konfiguriert werden.

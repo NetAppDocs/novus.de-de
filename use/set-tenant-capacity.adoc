@@ -1,0 +1,26 @@
+---
+sidebar: sidebar 
+permalink: use/set-tenant-capacity.html 
+keywords: tenant capacity, namespace capacity, ODS tenant, Deploy Manager 
+summary: Beim Hinzufügen des Mandanten in Deploy Manager erfolgt die Festlegung der Kapazität für einen Mandanten Namespace, sodass der Mandant über eine definierte Storage-Zuweisung verfügt. 
+---
+= Festlegen der Kapazität für einen Novus Mandanten Namespace
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Die Kapazität für den Namespace eines Mandanten wird festgelegt, um zu steuern, wie viel Storage der Mandant belegen kann.
+
+.Über diese Aufgabe
+Ein Mandant entspricht einem Namespace. Die von Ihnen eingegebene Kapazität gilt für den gesamten Namespace des Mandanten.
+
+.Schritte
+. Der Novus Deploy Manager wird geöffnet.
+. Auf der Seite *Konfigurieren* erfolgt unter *Mandanten* die Auswahl von *Details hinzufügen*.
+. In den *Mandantendetails* ist unter *Namespace* die Option *Neuen ODS-Mandanten erstellen* zu wählen.
+. Auszuwählen sind der ONTAP Datenservercluster und die Knoten.
+. Die *Kapazität (TiB)* für den Mandanten wird eingegeben.
+

@@ -1,0 +1,37 @@
+---
+permalink: install-a90-novus/install-overview.html 
+sidebar: sidebar 
+keywords: aff a90 for netapp novus, novus, install, setup, workflow, deployment, install, deploy, installing, deploying 
+summary: Die Vorbereitung des Standorts, die Installation der Frontend-Switches, die Installation und Verkabelung jedes HA-Paars, das Einschalten der Frontend-Switches und jedes HA-Paars sowie das Einsetzen von NetApp Novus auf Ihrem AFF A90 für das NetApp Novus System. 
+---
+= Installations- und Einrichtungsworkflow für AFF A90 für NetApp Novus Storage-Systeme
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Zur Installation Ihres AFF A90 für das NetApp Novus System ist zunächst der Standort vorzubereiten. Anschließend folgen die Installation der Frontend-Switches, die Installation und Verkabelung jedes HA-Paars in Ihrer Novus Konfiguration sowie das Einschalten der Frontend-Switches und jedes HA-Paars. Nachdem alle HA-Paare eingeschaltet sind, wird NetApp Novus eingesetzt.
+
+
+NOTE: Sie installieren ein AFF A90 Storage-System immer als HA-Paar aus zwei Controllern. Sie installieren die Frontend-Switches nur einmal und schalten sie nur einmal ein. Sie wiederholen die Installation, Verkabelung und Inbetriebnahme des Storage-Systems für jedes HA-Paar in Ihrer Novus Konfiguration.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-1.png["Eins"]link:install-requirements.html["Überprüfung der Installationsanforderungen"]
+[role="quick-margin-para"]
+Eine Prüfung der für die Installation Ihres Storage-Systems benötigten Ausrüstung und Werkzeuge sowie der Hebe- und Sicherheitsvorkehrungen.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-2.png["Zwei"]link:install-prepare.html["Vorbereitung der Installation des AFF A90 für das NetApp Novus Storage-System"]
+[role="quick-margin-para"]
+Zur Vorbereitung der Systeminstallation müssen Sie den Aufstellungsort vorbereiten, die Umgebungs- und Stromanforderungen prüfen und sicherstellen, dass ausreichend Rackplatz für das Storage-System, eventuelle Storage Shelves und die Frontend Switches vorhanden ist. Anschließend erfolgt das Entpacken der Geräte, der Vergleich des Inhalts mit dem Lieferschein und die Registrierung der Hardware, um Supportleistungen in Anspruch nehmen zu können.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-3.png["Drei"]link:install-hardware.html["Installation der Frontend-Switches und der Hardware für AFF A90 für das NetApp Novus Storage-System"]
+[role="quick-margin-para"]
+Die beiden Frontend-Switches sind einmalig zu installieren. Es müssen kompatible 100G/400G Frontend-Switches sein, die RoCEv2 unterstützen. Anschließend sind für jedes HA-Paar die Schienensätze für die beiden Controller und alle erforderlichen Storage Shelves zu installieren, und das Storage-System sowie die Shelves sind im Schrank oder Rack zu montieren und zu sichern. Wenn Storage-Switches für die Shelf-Verbindungen verwendet werden, sind diese ebenfalls zu installieren. Abschließend sind zur geordneten Kabelführung Kabelmanagementvorrichtungen an der Rückseite des Storage-Systems anzubringen.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-4.png["Vier"]link:install-cable.html["Verkabelung der Controller für das AFF A90 des NetApp Novus Storage-Systems für jedes HA-Paar"]
+[role="quick-margin-para"]
+Eine Überprüfung der link:a90-novus-cable-overview.html["unterstützte Konfigurationen"] und link:install-network-reqs.html["Netzwerkanforderungen"] ist erforderlich. Anschließend sind für jedes HA-Paar die beiden Controller für den HA- und Cluster-Datenverkehr direkt miteinander zu verbinden und die Controller mit den beiden Frontend-Switches, dem Management-Netzwerk und allen NS224 Storage Shelves zu verbinden. Die Shelves können entweder direkt mit den Controllern oder über zwei Storage Switches verbunden werden.
+
+.image:https://raw.githubusercontent.com/NetAppDocs/common/main/media/number-5.png["Fünf"]link:install-power-hardware.html["Einschalten der Frontend-Switches und des AFF A90 für das NetApp Novus Storage-System"]
+[role="quick-margin-para"]
+Sie schalten die beiden Frontend-Switches einmal ein. Ihr Netzwerkadministrator schließt die Switch-Konfiguration ab. Anschließend schalten Sie für jedes HA-Paar alle Storage Shelves ein und weisen ihnen ihre Shelf-IDs zu. Anschließend verbinden Sie den Laptop oder die Managementplattform mit einem Controller und schließen beide Controller an die Stromquellen an. Nachdem Sie das letzte HA-Paar eingeschaltet haben, setzen Sie NetApp Novus ein.

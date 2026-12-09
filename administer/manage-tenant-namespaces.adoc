@@ -1,0 +1,203 @@
+---
+sidebar: sidebar 
+permalink: administer/manage-tenant-namespaces.html 
+keywords: novus, tenant, namespace, ndd-admin, list, monitor, health, performance, update, pause, resume, backup, rotate key, delete 
+summary: Mit ndd-admin lassen sich Schlüssel für einen Novus Tenant Namespace anhalten, fortsetzen, sichern und rotieren sowie ein Tenant Namespace löschen. 
+---
+= Verwaltung von Novus Mandanten Namespaces
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Das Aktualisieren und Entfernen von Novus Mandanten-Namespaces dient zum Verwalten von Namespaces und zum Entfernen von Mandanten.
+
+.Über diese Aufgabe
+Ein Mandant verfügt über einen globalen Namespace, daher entsprechen Namespace und Mandanteninstanzen einander eins zu eins.
+
+.Bevor Sie beginnen
+Sie benötigen Zugriff auf die Befehlszeilenschnittstelle von Novus Data Director (NDD).
+
+
+
+[[update-a-tenant-namespace]]
+== Aktualisierung eines Mandanten Namespace
+
+Mit einer Aktualisierung eines Mandanten Namespace lässt sich dieser anhalten oder fortsetzen, sein Metadatenspeicher sichern oder die Volume Schlüssel des Speichers rotieren. Mit diesen Aktualisierungen lassen sich Kapazität und Performance anpassen, Fehler beheben oder die Größe Ihres Novus Clusters ändern. Andere Mandanten sind nicht betroffen.
+
+Vor dem Ändern eines Namespace sollte bestätigt werden, dass der Cluster einen fehlerfreien Systemstatus aufweist, und anschließend sollte ein Wiederherstellungspunkt erstellt werden.
+
+. Sicherstellen, dass der Cluster fehlerfrei ist.
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- doctor
+----
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
+----
+
+
+
+
+[[pause-and-resume-a-tenant-namespace]]
+=== Anhalten und Fortsetzen eines Mandanten Namespace
+
+Das Anhalten eines Mandanten Namespace stoppt ihn und erhält seine Daten. Sie setzen den Namespace fort, indem Sie seine Konfiguration erneut anwenden.
+
+.Schritte
+. Anhalten des Namespace:
++
+[source, cli]
+----
+ndd-admin namespace offline --config site.py --namespace <namespace> --yes
+----
+. Sobald Sie bereit sind, den Namespace fortzusetzen, können Sie dessen Konfiguration anwenden:
++
+[source, cli]
+----
+ndd-admin namespace apply --config site.py --namespace <namespace> --yes
+----
++
+Nach Abschluss des Befehls wird eine Meldung wie die folgende angezeigt, wobei `N` die Generationsnummer ist:
+
++
+[listing]
+----
+Applied namespace <namespace> (generation N)
+----
+. Prüfung des Status des Namespace:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- status
+----
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- tenant list
+----
+
+
+
+
+[[back-up-the-metadata-store]]
+=== Sicherung des Metadatenspeichers
+
+Die Sicherung des Metadatenspeichers schützt die Metadaten für die Namespaces, die ihn verwenden.
+
+.Schritte
+. Den Metadatenspeicher sichern.
++
+[source, cli]
+----
+ndd-admin metadata-store backup --config site.py --metadata-store <metadata-store>
+----
+
+
+
+
+[[rotate-the-volume-keys-of-the-metadata-store]]
+=== Rotation der Volumeschlüssel des Metadatenspeichers
+
+Die Rotation der Volume-Schlüssel ersetzt die Verschlüsselungsschlüssel des Volumes des Metadatenspeichers.
+
+.Schritte
+. Rotation der Schlüssel.
++
+[source, cli]
+----
+ndd-admin metadata-store rotate-key --config site.py --metadata-store <metadata-store> --yes
+----
+
+
+
+
+[[delete-a-tenant-namespace]]
+== Löschen des Namespace eines Mandanten
+
+Durch das Löschen eines Namespace wird die Mandanteninstanz entfernt, einschließlich Daemon, Schema und Konfiguration. Andere Mandanten sind davon nicht betroffen. Das Löschen eines Namespace dient dazu, einen Mandanten aus dem System zu nehmen, Kapazität zurückzugewinnen oder einen Fehler zu beheben. Nach dem Löschen des Namespace kann optional der Mandant gelöscht werden, um den Metadatenspeicher zu entfernen.
+
+
+CAUTION: Das Löschen eines Namespace ist destruktiv.
+
+.Bevor Sie beginnen
+Wenn Sie den Mandanten löschen möchten, benötigen Sie Folgendes:
+
+* Die Site-Konfigurationsdatei und der Root SSH-Zugriff auf den NDD Admin Host.
+* ONTAP Administratorzugriff auf die ONTAP Datenserver, auf denen der Mandant basiert.
+
+
+.Schritte
+. Sicherstellen, dass der Cluster fehlerfrei ist.
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- doctor
+----
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
+----
+. Die vom Namespace verwendeten Datenserver:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- ds list
+----
++
+Jeder Eintrag ist ein ONTAP Datenserver, dargestellt als LIF und Verbindungspfad. Die Datenserver und der Metadatenspeicher sollten notiert werden, da sie später benötigt werden. Dieser Befehl sollte ausgeführt werden, bevor der Namespace zerstört wird, da die Liste anschließend nicht mehr verfügbar ist.
+
+. Namespace anhalten und seine Daten beibehalten:
++
+[source, cli]
+----
+ndd-admin namespace offline --config site.py --namespace <namespace> --yes
+----
+. Namespace zerstören:
++
+[source, cli]
+----
+ndd-admin namespace destroy --config site.py --namespace <namespace> --yes
+----
++
+Wenn dies der letzte Namespace im Metadatenspeicher ist, sollte der Befehl um die  `--destroy-metadata-store` Option ergänzt werden.
+
++
+Nach Abschluss des Befehls erscheint die folgende Meldung:
+
++
+[listing]
+----
+Destroyed namespace <namespace>
+----
+. Optional kann der Mandant gelöscht werden:
++
+.. Auf jedem ONTAP Datenserver, den Sie im ersten Schritt notiert haben, sind die Volumes zu löschen, die den Mandanten unterstützten:
++
+[source, cli]
+----
+volume offline -vserver <svm_name> -volume <volume_name>
+----
++
+[source, cli]
+----
+volume delete -vserver <svm_name> -volume <volume_name>
+----
+.. Die Storage VM löschen, die den Mandanten unterstützte:
++
+[source, cli]
+----
+vserver delete -vserver <svm_name>
+----
+
+
+
+
+.Was kommt als Nächstes
+Wenn Sie diese `--destroy-metadata-store` Option verwendet haben und den Mandantennamen wiederverwenden möchten, empfiehlt sich vor dem Neuerstellen eines Namespace mit demselben Namen wie dem gelöschten die Verwendung des Tenancy service zum Löschen des metadata-store-Volume des gelöschten Namespace.

@@ -1,0 +1,80 @@
+---
+permalink: install-a90-novus/install-hardware.html 
+sidebar: sidebar 
+keywords: aff a90 for netapp novus, novus, install hardware, cabinet, rack, front-end switches, 100G, 400G 
+summary: Die Installation umfasst die beiden Frontend-Switches, anschließend die Schienensätze sowie die Installation und Befestigung des AFF A90 für das NetApp Novus Storage-System und aller NS224 Storage Shelves in einem Schrank oder Rack. 
+---
+= Die Installation der Frontend-Switches und von AFF A90 für NetApp Novus Hardware erfolgt in einem Schrank oder Rack
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Nachdem die Installation Ihres AFF A90 für das NetApp Novus Storage-System vorbereitet wurde, werden die beiden Frontend-Switches und die Hardware für das System installiert. Zuerst werden die Frontend-Switches installiert. Anschließend werden die Schienensätze montiert sowie Ihre Plattform und alle NS224 Storage Shelves in einem Schrank oder Rack installiert und gesichert.
+
+Das AFF A90 für das NetApp Novus Storage-System unterstützt alle kompatiblen 100G/400G Frontend Switches. Die Schritte für die Frontend Switches sind allgemein gehalten. Modellspezifische Details sind in der Dokumentation Ihres Switch-Herstellers enthalten.
+
+
+CAUTION: Bei Installations- und Wartungsarbeiten ist stets ein geerdetes Armband erforderlich, das mit einem verifizierten Erdungspunkt verbunden ist. Die Nichtbeachtung ordnungsgemäßer ESD-Schutzmaßnahmen kann zu dauerhaften Schäden an Controllern, Storage Shelves und Netzwerk-Switches führen.
+
+
+NOTE: Das AFF A90 für das NetApp Novus Storage-System unterstützt nur switchlose HA- und Clusterverbindungen. Die Installation von Cluster- oder HA-Switches entfällt. Der Datenverkehr im High-Performance-Storage-Netzwerk (HPS) erfordert zwei Frontend-Switches, und jeder Controller ist mit beiden verbunden. Die beiden Frontend-Switches werden nur einmal installiert. Die Installation des Storage-Systems und des Shelfs wird für jedes HA-Paar wiederholt.
+
+.Bevor Sie beginnen
+* Voraussetzung sind zwei kompatible 100G/400G Frontend Switches, die RoCEv2 unterstützen. Kompatibilitätsinformationen finden Sie in der https://hwu.netapp.com["Hardware Universe"^].
+* Es muss sichergestellt sein, dass Ihnen die den Schienensätzen für die Frontend Switches, das Storage-System und die Storage Shelves beiliegenden Anleitungen vorliegen.
+* Für die Frontend-Switches sollten die folgenden Komponenten vorhanden sein:
++
+** Das Schienenset, das Ihr Switch-Anbieter zum Installieren jedes Switches in einem NetApp Schrank mitliefert.
+** Für jeden Schalter sind acht 10-32- oder 12-24-Schrauben sowie Clipmuttern erforderlich, um die Halterungen und Gleitschienen an den vorderen und hinteren Rack-Pfosten zu befestigen.
+** Für jeden Switch sind zwei Stromüberbrückungskabel erforderlich. Die Überbrückungskabel sind nicht im Lieferumfang des Pass-through-Panel-Kits enthalten. Wenden Sie sich an NetApp, um die richtigen Überbrückungskabel zu bestellen, falls sie nicht mit Ihren Switches geliefert werden.
+** Falls Ihre Switches ein Durchführungsblenden-Kit benötigen, ist das von NetApp erhältliche Kit (Teilenummer X8784-R6). Das Kit enthält eine Durchführungs-Blindblende, vier 10-32 x .75 Schrauben und vier 10-32 Clipmuttern.
+
+
+* Zu berücksichtigen sind die Sicherheitsrisiken im Zusammenhang mit dem Gewicht der Frontend-Switches, des Storage-Systems und der Storage Shelves.
+* Der Luftstrom durch das Storage-System tritt vorn ein, wo die Blende installiert ist, und hinten wieder aus, wo sich die Ports befinden.
+* Es muss sich bei dem Schrank oder Rack um einen standardmäßigen 19-Zoll-Schrank oder ein standardmäßiges 19-Zoll-Rack mit vier Pfosten handeln. Eine Montage mit zwei Pfosten ist nicht möglich.
+
+
+.Schritte
+. Wenn die beiden Frontend-Switches noch nicht installiert sind, erfolgt ihre Installation im Schrank oder Rack. Modellspezifische Anweisungen enthält die Hardware-Installationsanleitung Ihres Switch-Herstellers.
++
+.. Die vertikale Position der beiden Switches im Schrank oder Rack wird bestimmt. Die Switches werden an Stellen montiert, die einen effizienten Zugriff auf die Controller und Shelves ermöglichen, z. B. in den mittleren Reihen.
+.. Wenn für Ihre Switches ein Durchgangsblenden-Kit erforderlich ist, ist die Durchgangs-Abdeckblende zu installieren:
++
+... Die Montage erfolgt auf jeder Seite mit zwei Klemmmuttern in den entsprechenden quadratischen Löchern für die vorderen Schrankschienen.
+... Das Panel wird vertikal zentriert, damit es nicht in den benachbarten Rack-Bereich hineinragt; anschließend werden die Schrauben festgezogen.
+... Die Buchsen beider Überbrückungskabel werden von der Rückseite des Panels durch die Bürstenbaugruppe geführt.
+
+
+.. Für jeden Switch sind die Rack-Halterungen und Gleitschienen mithilfe des Schienensatzes und der Anleitung Ihres Switch-Herstellers zu montieren. Dabei sind Schrauben mit passendem Gewinde zu verwenden und zunächst von Hand festzuziehen.
+.. Die Installation jedes Switches erfolgt im Schrank oder Rack. Für diesen Schritt sind zwei Personen erforderlich: Eine Person stützt den Switch von vorn, die andere führt ihn in die hinteren Gleitschienen ein.
++
+
+NOTE: Wenn der Luftstrom Ihrer Switches für die Ansaugung auf der Portseite konfiguriert ist, werden die Switches so installiert, dass die Netzwerk-Ports zur Vorderseite des Schranks und die Abluftlüfter zur Rückseite zeigen. In dieser Konfiguration werden Kabel verwendet, die lang genug sind, um von den Netzwerk-Ports an der Vorderseite des Schranks zu den Storage-Ports an der Rückseite des Schranks zu reichen.
+
+.. Die hinteren Schrauben vollständig festziehen und anschließend die vorderen Schrauben an den Schrankpfosten vollständig festziehen.
+.. Die Jumperkabel werden mit den Stromeingängen der einzelnen Switches verbunden; anschließend wird das andere Ende jedes Kabels mit der nächstgelegenen freien PDU-Steckdose verbunden. Zur Aufrechterhaltung der Redundanz werden die beiden Kabel jedes Switches mit unterschiedlichen PDUs verbunden.
+.. Der Management-Port jedes Switches wird mit einem Management-Switch (falls bestellt) oder direkt mit Ihrem Management-Netzwerk verbunden. Wenn Sie ein Pass-Through-Panel installiert haben, wird jedes Management-Kabel durch das Panel geführt.
+
+
+. Beim Anschluss der Storage Shelves über Storage-Switches erfolgt die Installation der beiden Storage-Switches im Schrank oder Rack in der Nähe der Storage Shelves anhand der Anweisungen des Switch-Herstellers. Der Anschluss der Strom- und Managementkabel erfolgt auf die gleiche Weise wie bei den Frontend-Switches.
+. Die Montage der Schienensätze für Ihr Storage-System und für jedes NS224 Storage Shelf erfolgt gemäß der den Sätzen beiliegenden Anleitung.
+. Installation und Sicherung Ihres Storage-Systems im Schrank oder Rack:
++
+.. Das Storage-System wird mittig auf den Schienen des Schranks oder Racks positioniert, anschließend von unten abgestützt und in seine Position geschoben.
+.. Die Führungsstifte des Schranks oder Racks müssen fest in den Führungsschlitzen des Chassis sitzen.
+.. Die Befestigung des Storage-Systems am Schrank oder Rack erfolgt mit den mitgelieferten Befestigungsschrauben.
+
+
+. Bei Konfigurationen mit NS224 Storage Shelves wird jedes Shelf auf die installierten Schienen geschoben und anschließend mit den im Schienensatz enthaltenen Montageschrauben am Schrank oder Rack befestigt.
+. Bringen Sie die Blende an der Vorderseite des Storage-Systems an.
+. Die Kabelmanagementvorrichtungen werden an der Rückseite des Storage-Systems angebracht.
++
+image::../media/drw_affa1k_install_cable_mgmt_ieops-1697.svg[Installation eines Kabelmanagementsystems]
+
+
+
+.Was kommt als Nächstes?
+Nachdem Sie die Frontend-Switches und die Hardware für Ihr AFF A90 für NetApp Novus system installiert haben, können Sie link:a90-novus-cable-overview.html["Prüfung der unterstützten Kabelkonfiguration für Ihr AFF A90 für das NetApp Novus Storage-System"].

@@ -1,0 +1,97 @@
+---
+sidebar: sidebar 
+permalink: administer/upgrade-ndd.html 
+keywords: novus, upgrade, update, ndd, data director, software 
+summary: Ein Upgrade der Novus Data Director Software mit der NDD Befehlszeile erfolgt mithilfe eines orchestrierten rollierenden Upgrades, das den Systemstatus des Clusters überprüft und jeweils ein NDD nach dem anderen aktualisiert. 
+---
+= Upgrade der Novus Data Director Software
+:hardbreaks:
+:toclevels: 1
+:allow-uri-read: 
+:toclevels: 1
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ../media/
+
+
+[role="lead"]
+Das Upgrade der NDD-Software erfolgt über die Befehlszeile von Novus Data Director (NDD). Die Steuerung eines orchestrierten rollierenden Upgrade erfolgt über einen einzelnen Administrationshost. Der Orchestrator plant das Upgrade, prüft den Systemstatus des Clusters und aktualisiert anschließend jeweils eine NDD.
+
+Der Metadatenspeicher hält in jeder Knotengruppe drei synchrone Replikate vor, sodass er durchgehend online bleibt. Clients, die mit anderen NDDs verbunden sind, arbeiten ohne Unterbrechung weiter. Clients, die mit dem NDD verbunden sind, für das gerade ein Upgrade durchgeführt wird, pausieren kurz, während sie die Verbindung wiederherstellen und ihren Sitzungsstatus erneut übernehmen, und setzen dann ihre Arbeit fort. Die Dateiplatzierung ändert sich nicht, sodass Clients nach dem Upgrade weiterhin auf dieselben Datenserver lesen und auf dieselben Datenserver schreiben. Schlägt das Upgrade eines Knotens fehl, macht der Orchestrator das Upgrade rückgängig und fährt nicht mit dem nächsten NDD fort.
+
+.Schritte
+. Die NDD Software steht auf der link:https://mysupport.netapp.com/site/products/all/details/novus/downloads-tab["NetApp Support-Website"] zum Download bereit.
++
+.. Vor dem Upgrade des NDD-Software-Images empfiehlt sich eine Prüfung aller auf der NetApp Novus Software-Downloadseite aufgeführten Warnhinweise und bekannten Probleme.
+.. Erforderlich sind die Bestätigung, dass Sie die Warnhinweise oder bekannten Probleme gelesen haben, sowie das anschließende Lesen und Akzeptieren der Endbenutzer-Lizenzvereinbarung.
+.. Auf jedem NDD Host erfolgt der Download sowohl der NDD PMDS NetApp Pakete als auch der PMDS Gateway Pakete.
++
+Das `.rpm` Bundle ist das Software-Installationspaket. Die separaten  `.sig` und  `.pub` Dateien (öffentlicher Schlüssel) dienen zur Überprüfung der Authentizität des  `rpm` Installationspakets.
+
+
+
+. Überprüfung des Upgrade-Plans:
++
+[source, cli]
+----
+ndd-admin upgrade plan \
+  --config /root/ndd/site.py \
+  --packages-dir /root/build-<date>/rpmbundle
+----
++
+Die erwartete Ausgabe zeigt die Hostreihenfolge, Namespace-Gruppierung und den Versionsübergang an:
+
++
+[listing]
+----
+Rolling upgrade plan (apply <version>): 3 host(s), 6 head operation(s) across 2 namespace(s)
+    host 10.237.1.210: namespaces tenant1, tenant2
+    host 10.237.1.220: namespaces tenant1, tenant2
+    host 10.237.1.222: namespaces tenant1, tenant2
+Upgrading 3 host(s) from 0.9.2929-1.main.el9 to 0.9.2964-1.main.el9; 0 already at the target
+----
+. Es ist zu überprüfen, ob die Hosts für das Upgrade bereit sind:
++
+[source, cli]
+----
+ndd-admin upgrade apply \
+  --config /root/ndd/site.py \
+  --packages-dir /root/build-<date>/rpmbundle \
+  --check
+----
+. Aktualisierung der NDD Software:
++
+[source, cli]
+----
+ndd-admin upgrade apply \
+  --config /root/ndd/site.py \
+  --packages-dir /root/build-<date>/rpmbundle \
+  --rollback-packages-dir /var/lib/pmds-releases/<from-version> \
+  --yes
+----
++
+** `packages-dir` bezieht sich auf das Verzeichnis, das die Bundle RPMs des Ziel-Builds und die Datei w6-matrix.tsv enthält.
+** `rollback-packages-dir` bezieht sich auf das Verzeichnis, das die RPMs des aktuell installierten Builds enthält (importiert als Rollback-Material). Wenn sich das aktuelle Release bereits im lokalen Verzeichnis des NDD-Knotens (/var/lib/pmds-releases/) befindet, wird darauf verwiesen. Falls es nicht verfügbar ist, dienen die aktuell auf den Heads installierten Pakete als Rollback-Set.
+** `yes` ist erforderlich, um den Vorgang zu bestätigen.
++
+Der Befehl läuft seriell. Jeder Host zeigt Gate-Checks, Phasenübergänge und eine Abschlussmeldung an.
+
+
+
+. Prüfen des Status des Upgrades:
++
+[source, cli]
+----
+ndd-admin upgrade status --config site.py
+----
++
+Nachfolgend ist ein Beispiel für die Meldung aufgeführt, die nach erfolgreichem Abschluss des Upgrades angezeigt werden sollte:
+
++
+[listing]
+----
+pmds-rolling-update 0.10.9-1.el9 installed on 3 host(s): 10.237.1.210, 10.237.1.220, 10.237.1.222
+Rolling apply complete: 6 head operation(s) now run 0.9.2964-1.main.el9
+----
+

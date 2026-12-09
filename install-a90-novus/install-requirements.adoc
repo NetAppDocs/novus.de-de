@@ -1,0 +1,66 @@
+---
+sidebar: sidebar 
+permalink: install-a90-novus/install-requirements.html 
+keywords: aff a90 for netapp novus, novus, install, setup, cautions 
+summary: Überprüfung der Ausrüstung, Werkzeuge und Hebesicherheitsvorkehrungen, die für die Installation eines AFF A90 für das NetApp Novus Storage-System erforderlich sind. 
+---
+= Installationsvoraussetzungen für AFF A90 für das NetApp Novus Storage-System
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Vor der Installation Ihres AFF A90 für das NetApp Novus Storage-System ist eine Überprüfung der benötigten Ausrüstung sowie der Vorsichtsmaßnahmen für das sichere Anheben des Systems und seiner Storage Shelves erforderlich.
+
+
+
+[[equipment-needed-for-install]]
+== Für die Installation benötigte Ausrüstung
+
+Für die Installation Ihres Storage-Systems benötigen Sie folgende Geräte und Werkzeuge.
+
+Informationen zu den unterstützten Hardwarekomponenten und den benötigten Netzwerkinformationen finden Sie unter link:a90-novus-cable-overview.html["Unterstützte Konfigurationen für Ihr AFF A90 für NetApp Novus Storage-System"] und link:install-network-reqs.html["Netzwerkanforderungen für Ihr AFF A90 für das NetApp Novus Storage-System"].
+
+* Zugriff auf einen Webbrowser zur Konfiguration Ihres Storage-Systems
+* Elektrostatische Entladung (ESD) Armband
+* Taschenlampe
+* Laptop oder Konsole mit USB-/serieller Verbindung
+* Kreuzschlitzschraubendreher Nr. 2
+
+
+
+
+[[lifting-precautions]]
+== Vorsichtsmaßnahmen beim Heben
+
+Storage-Systeme sind schwer. Beim Anheben und Bewegen ist Vorsicht geboten.
+
+
+
+[[storage-system-weight]]
+=== Gewicht des Storage-Systems
+
+Beim Bewegen oder Anheben Ihres Storage-Systems sind die notwendigen Vorsichtsmaßnahmen zu beachten.
+
+Das Storage-System kann je nach installierten Laufwerken und I/O-Modulen bis zu 170.4 lbs (77,3 kg) wiegen. Zum Anheben des Storage-Systems sind vier Personen oder ein hydraulischer Lift erforderlich.
+
+image::../media/drw_a70-90_weight_icon_ieops-1730.svg[AFF A90 für NetApp Novus Gewichtswarnsymbol]
+
+
+
+[[storage-shelf-weight]]
+=== Gewicht des Storage Shelf
+
+Beim Bewegen oder Anheben Ihres Shelf sind die erforderlichen Vorsichtsmaßnahmen zu beachten.
+
+Ein NS224 Shelf kann bis zu 66,78 lbs (30,29 kg) wiegen. Zum Anheben des Shelf sind zwei Personen oder ein hydraulisches Hebezeug erforderlich. Alle Komponenten im Shelf, sowohl vorne als auch hinten, müssen im Shelf verbleiben, damit das Gewicht des Shelf nicht aus dem Gleichgewicht gerät.
+
+image::../media/drw_ns224_lifting_weight_2_ieops-2960.svg[NS224 NSM100 Vorsicht beim Anheben]
+
+.Verwandte Informationen
+* https://library.netapp.com/ecm/ecm_download_file/ECMP12475945["Sicherheitsinformationen und behördliche Hinweise"^]
+
+
+.Was kommt als Nächstes?
+Nachdem Sie die Hardwareanforderungen geprüft haben, link:install-prepare.html["Vorbereitung der Installation Ihres AFF A90 für das NetApp Novus Storage-System"].

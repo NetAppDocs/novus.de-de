@@ -1,0 +1,24 @@
+---
+section: administer
+title: Verwalten
+entries:
+- title: Mandanten verwalten und überwachen
+  entries:
+  - title: Verwaltung von Mandanten-Namespaces
+    url: "/administer/manage-tenant-namespaces.html"
+  - title: Mandanten-Namespaces überwachen
+    url: "/administer/monitor-tenant-namespaces.html"
+  - title: Anzeige von Novus Mandantenbereitstellungen und ihren Datenserverknoten
+    url: "/administer/view-tenant-deployments.html"
+- title: Hinzufügen einer Novus Data Director Knotengruppe
+  url: "/administer/add-ndd-node-group.html"
+- title: Novus Data Director Knoten anzeigen und entfernen
+  url: "/administer/manage-ndd-nodes.html"
+- title: AFF A90 für NetApp Novus Systeme verwalten
+  url: "/administer/manage-a90-systems.html"
+- title: Upgrade
+  entries:
+  - title: Aktualisierung der ONTAP Software
+    url: "/administer/upgrade-ontap.html"
+  - title: Aktualisierung der NDD Software
+    url: "/administer/upgrade-ndd.html"

@@ -16,3 +16,35 @@ entries:
   url: "/get-started/novus-multitenancy.html"
 - title: Beispiel für ein Novus Deployment
   url: "/get-started/deployment-example.html"
+- title: Installation von AFF A90 für NetApp Novus
+  entries:
+  - title: Workflow installieren
+    url: "/install-a90-novus/install-overview.html"
+  - title: Hardwareanforderungen überprüfen
+    url: "/install-a90-novus/install-requirements.html"
+  - title: Bereiten Sie die Installation vor
+    url: "/install-a90-novus/install-prepare.html"
+  - title: Installation von Switches und Hardware
+    url: "/install-a90-novus/install-hardware.html"
+  - title: Verkabelung
+    entries:
+    - title: Überblick über die unterstützten Konfigurationen
+      url: "/install-a90-novus/a90-novus-cable-overview.html"
+    - title: Erfassen von Netzwerkinformationen
+      url: "/install-a90-novus/install-network-reqs.html"
+    - title: Kabelhardware
+      url: "/install-a90-novus/install-cable.html"
+  - title: Einschalten der Switches und des Systems
+    url: "/install-a90-novus/install-power-hardware.html"
+- title: Bereitstellung von NetApp Novus
+  entries:
+  - title: Informationen zum Deployment von Novus
+    url: "/deploy/learn-deploy.html"
+  - title: Installation von Novus Deploy Manager
+    url: "/deploy/deploy-install.html"
+  - title: ONTAP Datenserver konfigurieren
+    url: "/deploy/deploy-config-ods.html"
+  - title: Konfiguration von Novus Data Directors
+    url: "/deploy/deploy-config-ndd.html"
+  - title: Validierung eines Novus Deployment
+    url: "/deploy/deploy-config-validate.html"

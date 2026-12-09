@@ -1,0 +1,26 @@
+---
+sidebar: sidebar 
+permalink: administer/view-tenant-deployments.html 
+keywords: QoS, read throughput, write throughput, tenant, Deploy Manager 
+summary: In Novus Data Director können Sie die Novus Tenant Deployments einschließlich Tenants, Status, Topologie und der jedem Tenant zugeordneten Datenserverknoten überprüfen. 
+---
+= Anzeige von Novus Mandantenbereitstellungen und ihren Datenserverknoten
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Die Ansicht umfasst jedes Novus Data Director (NDD) Deployment, seine Mandanten und die AFF A90 für NetApp Novus Knoten, die jedem Mandanten dediziert sind, sowie den Deployment-Status und die Topologie.
+
+.Schritte
+. *Novus Data Director* wird geöffnet.
++
+Die Seite listet jedes Deployment, seine Mandanten und seinen Status auf: Warteschlange, Validierung, Bereitstellung, bereit oder fehlgeschlagen.
+
+. Die Details eines Deployment finden sich im entsprechenden Datensatz.
++
+Der Datensatz zeigt den gespeicherten Namen, die IP-Adressen, den Durchsatz und den ausgewählten AFF A90 für NetApp Novus Knoten. Er zeigt außerdem die Topologie, den Systemstatus des NDD Hosts und den Pfad zu den Knoten.
+
+

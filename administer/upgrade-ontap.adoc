@@ -1,0 +1,359 @@
+---
+sidebar: sidebar 
+permalink: administer/upgrade-ontap.html 
+keywords: novus, upgrade, update, ndu, ontap, software, automatic, automated, nondisruptively, non-disuptive, cluster 
+summary: 'Herunterladen des ONTAP Image, optionales Vorab-Staging der Firmware, Neustart des SP oder BMC und Ausführung eines automatisierten unterbrechungsfreien Upgrade (ANDU) auf AFF A90 für Novus Systeme.' 
+---
+= Upgrade der ONTAP Software auf Novus Systemen
+:hardbreaks:
+:toclevels: 1
+:allow-uri-read: 
+:toclevels: 1
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ../media/
+
+
+[role="lead"]
+Bei einem Upgrade von ONTAP auf einem AFF A90 for Novus system installiert ONTAP automatisch das neue Image auf jedem Knoten, prüft, ob der Cluster aktualisiert werden kann, und führt dann das Upgrade aus.
+
+
+NOTE: Wenn Sie ONTAP über die NetApp Console aktualisieren, sollten Sie die link:https://docs.netapp.com/us-en/console-software-updates/get-started/software-updates.html["Upgrade-Verfahren in der NetApp Console Dokumentation"^] befolgen.
+
+.Bevor Sie beginnen
+Für AFF A90 Systeme für Novus sind spezielle ONTAP Software-Images erforderlich, die auf der NetApp Support-Website als Bestandteil der NetApp Novus Software bereitgestellt werden. Vor dem Upgrade des ONTAP Software-Images auf AFF A90 Systeme für Novus sollten alle aufgeführten Warnhinweise oder bekannten Probleme auf der Downloadseite für die NetApp Novus Software geprüft werden.
+
+
+
+[[step-1-download-the-ontap-software-image]]
+== Schritt 1: Herunterladen des ONTAP Software-Image
+
+Bevor Sie ONTAP auf Ihrem AFF A90 für Novus System aktualisieren, ist das ONTAP Software Image auf einen HTTPS-, HTTP- oder FTP-Server in Ihrem Netzwerk oder in einen lokalen Ordner herunterzuladen. Wenn Sie das Image auf einen HTTPS-Server herunterladen, muss das CA-Zertifikat des Servers auf dem lokalen System installiert sein.
+
+.Über diese Aufgabe
+Wenn Sie ein AFF A90 for Novus System mit Verschlüsselung ruhender Daten upgraden, müssen Sie das ONTAP Software Image für nicht eingeschränkte Länder herunterladen. Wenn das ONTAP Software Image für eingeschränkte Länder verwendet wird, stürzt das System ab, und Sie verlieren den Zugriff auf Ihre Volumes.
+
+.Schritte
+. Die neueste NetApp Novus Software befindet sich im link:https://mysupport.netapp.com/site/products/all/details/novus/downloads-tab["Software-Downloads"^] Bereich der NetApp Support Site.
+. Das ONTAP Software-Image an den entsprechenden Speicherort kopieren.
+
+
+
+
+[[step-2-optionally-pre-stage-firmware-for-a-single-reboot-upgrade]]
+== Schritt 2: Optional: Firmware für ein Upgrade mit nur einem Neustart vorbereiten
+
+Sie müssen die Firmware nicht separat herunterladen, können dies aber tun, um Ihr System auf ein Upgrade mit nur einem Neustart vorzubereiten.
+
+Das ONTAP Upgrade-Paket enthält die Firmware für Ihren Cluster und kopiert sie auf das Boot-Gerät jedes Knotens. ONTAP vergleicht die BIOS- und LOADER-Firmware-Versionen auf jedem Boot-Gerät mit den Versionen im Ziel-ONTAP-Image. Wenn die Firmware auf dem Boot-Gerät neuer ist, überspringt ONTAP die mitgelieferte Firmware, und das Upgrade wird mit nur einem Neustart abgeschlossen. Wenn die mitgelieferte Firmware neuer ist, ist ein zusätzlicher Neustart erforderlich.
+
+.Bevor Sie beginnen
+Sie müssen das neuere BIOS- oder LOADER-Service-Image von der link:https://mysupport.netapp.com/site/downloads/firmware/system-firmware-diagnostics["NetApp Support Site"^] herunterladen.
+
+.Schritte
+. Stellen Sie die Berechtigungsstufe auf „Erweitert“ ein:
++
+[source, cli]
+----
+set -privilege advanced
+----
+. Das neuere Service-Image wird auf das Boot-Gerät jedes Knotens heruntergeladen:
++
+[source, cli]
+----
+system node firmware download -node <node_name> -package
+----
++
+Dieser Schritt ist für jeden Knoten im Cluster zu wiederholen, der die neuere Firmware erhalten soll.
+
+. Zurück zu Administratorrechten:
++
+[source, cli]
+----
+set -privilege admin
+----
+. Die aktuell auf dem Boot-Gerät jedes Knotens vorhandene Firmware-Version kann überprüft werden:
++
+[source, cli]
+----
+system node firmware bootmedia show
+----
++
+Die vorab bereitgestellte Firmware-Version sollte höher sein als die in Ihrem Ziel ONTAP Image enthaltene Version.
+
+
+
+
+
+[[step-3-reboot-the-sp-or-bmc]]
+== Schritt 3: Neustart des SP oder BMC
+
+Zur Vorbereitung eines reibungslosen Updates empfiehlt es sich, den SP oder BMC vor Beginn des Upgrades neu zu starten. Nur jeweils einen SP oder BMC neu starten. Warten, bis der neu gestartete SP oder BMC vollständig neu gestartet wurde, bevor der nächste neu gestartet wird.
+
+Ein Neustart kann über die ONTAP, SP oder BMC CLI erfolgen.
+
+[role="tabbed-block"]
+====
+.CLI
+--
+SP oder BMC neu starten:
+
+[source, cli]
+----
+system service-processor reboot-sp -node <node_name>
+----
+--
+.SP
+--
+Starten Sie die SP neu:
+
+[source, cli]
+----
+sp reboot
+----
+--
+.BMC
+--
+Starten Sie die BMC neu:
+
+[source, cli]
+----
+bmc reboot
+----
+--
+====
+
+
+[[step-4-upgrade-the-ontap-software]]
+== Schritt 4: Aktualisierung der ONTAP Software
+
+Während eines Software-Upgrades installiert ONTAP automatisch das Ziel-ONTAP-Image auf jedem Knoten, überprüft, ob das Cluster erfolgreich aktualisiert werden kann, und führt dann im Hintergrund je nach Anzahl der Knoten im Cluster entweder ein Batch- oder ein Rolling-Upgrade durch.
+
+link:https://docs.netapp.com/us-en/ontap/upgrade/concept_upgrade_methods.html["Informationen zu den Batch- und Rolling-Upgrade-Prozessen."^]
+
+
+NOTE: Die Änderung der Einstellung der  `storage failover modify-auto-giveback` Befehlsoption vor dem Start eines ANDU hat keine Auswirkungen auf den Upgrade-Prozess. Der ANDU-Prozess ignoriert jeglichen voreingestellten Wert dieser Option während der für das Update erforderlichen Übernahme/Rückgabe. Beispielsweise unterbricht das Setzen von  `-autogiveback` auf „false“ vor Beginn des ANDU die automatische Aktualisierung vor der Rückgabe nicht. Weitere Informationen zu  `storage failover modify-auto-giveback` finden Sie im link:https://docs.netapp.com/us-en/ontap-cli/search.html?q=storage+failover+modify-auto-giveback["ONTAP-Befehlsreferenz"^].
+
+.Schritte
+[role="tabbed-block"]
+====
+.System Manager
+--
+. Das ONTAP Zielabbild validieren:
++
+.. *Cluster > Übersicht* auswählen.
+.. Die Auswahl erfolgt in der rechten Ecke des Bereichs *Übersicht* über image:icon_kabob.gif["Symbol für Menüoptionen"] und anschließend über *ONTAP Update*.
+.. Auf der Registerkarte *Cluster Update* ein neues Image hinzufügen oder ein verfügbares Image auswählen.
++
+|===
+
+
+| Wenn Sie möchten... | Dann... 
+
+
+ a| 
+Ein neues Software-Image aus einem lokalen Ordner hinzufügen
+
+Sie sollten das Image bereits auf den lokalen Client heruntergeladen haben.
+ a| 
+... Unter *Verfügbare Software-Images* ist die Option *Von lokal hinzufügen* auszuwählen.
+... Navigieren Sie zu dem Speicherort, an dem Sie das Software-Image gespeichert haben, wählen Sie das Image aus, und wählen Sie dann *Öffnen* aus.
+
+
+
+
+ a| 
+Ein neues Software-Image von einem HTTP- oder FTP-Server hinzufügen
+ a| 
+... *Vom Server hinzufügen* auswählen.
+... Im Dialogfeld *Neues Software-Image hinzufügen* ist die URL des HTTP- oder FTP-Servers einzugeben, auf den das ONTAP Software-Image von der NetApp Support Site heruntergeladen wurde.
++
+Für anonymes FTP müssen Sie die URL im Format \ftp://anonymous@ftpserver angeben.
+
+... Anschließend erfolgt die Auswahl von *Hinzufügen*.
+
+
+
+
+ a| 
+Wählen Sie ein verfügbares Bild
+ a| 
+Eines der aufgelisteten Bilder kann ausgewählt werden.
+
+|===
+.. Wählen Sie *Validieren*, um die Validierungsprüfungen vor dem Upgrade auszuführen.
++
+Werden während der Validierung Fehler oder Warnungen gefunden, werden diese zusammen mit einer Liste von Korrekturmaßnahmen angezeigt. Alle Fehler müssen behoben werden, bevor mit dem Upgrade fortgefahren werden kann. Es gilt als Best Practice, auch Warnungen zu beheben.
+
+
+
+. *Weiter* auswählen und anschließend *Aktualisieren* auswählen
++
+Die Validierung erfolgt erneut. Alle verbleibenden Fehler und Warnungen werden zusammen mit einer Liste der Korrekturmaßnahmen angezeigt. Fehler müssen behoben werden, bevor Sie mit dem Upgrade fortfahren können. Wenn die Validierung mit Warnungen abgeschlossen wird, können Sie diese beheben oder „Update with warnings“ auswählen.
+
+. Falls Ihr Upgrade aufgrund eines Fehlers pausiert, sind die folgenden Schritte erforderlich:
++
+.. Nach Auswahl der Fehlermeldung werden die Details angezeigt, anschließend kann sie korrigiert werden.
+.. Upgrade fortsetzen:
++
+Unter *Cluster* > *Übersicht* folgt die Auswahl von *Fortsetzen*
+
+
+
+
+
+.Nachdem Sie fertig sind
+Nach erfolgreichem Abschluss des Upgrades startet der Knoten neu, und Sie werden zur Anmeldeseite des System Manager weitergeleitet. Falls der Neustart des Knotens längere Zeit in Anspruch nimmt, empfiehlt sich ein Aktualisieren des Browsers.
+
+--
+.CLI
+--
+. Die ONTAP Zielsoftware-Abbilddatei validieren
++
+.. Das vorherige ONTAP Softwarepaket löschen:
++
+[source, cli]
+----
+cluster image package delete -version <previous_ONTAP_Version>
+----
+.. Das Ziel-ONTAP Software-Image wird in das Cluster-Paket-Repository geladen:
++
+[source, cli]
+----
+cluster image package get -url location
+----
++
+[listing]
+----
+cluster1::> cluster image package get -url http://www.example.com/software/9.20.1/image.tgz
+
+Package download completed.
+Package processing completed.
+----
+.. Es sollte sichergestellt sein, dass das Softwarepaket im Cluster-Paket-Repository verfügbar ist:
++
+[source, cli]
+----
+cluster image package show-repository
+----
++
+[listing]
+----
+cluster1::> cluster image package show-repository
+Package Version  Package Build Time
+---------------- ------------------
+9.20.1              MM/DD/YYYY 10:32:15
+----
+.. Die automatisierten Vorabprüfungen für das Upgrade werden ausgeführt:
++
+[source, cli]
+----
+cluster image validate -version <package_version_number>
+----
+.. Fortschritt der Validierung überwachen:
++
+[source, cli]
+----
+cluster image show-update-progress
+----
+.. Alle im Rahmen der Validierung identifizierten erforderlichen Aktionen müssen abgeschlossen werden.
++
+Es wird eine Liste aller automatisierten Vorabprüfungen für das Upgrade angezeigt, zusammen mit allen Fehlern und Warnungen, die vor Beginn des Upgrade-Prozesses behoben werden sollten. Alle Fehler müssen behoben werden, bevor mit dem Upgrade fortgefahren werden kann. Es gilt als Best Practice, auch Warnungen zu beheben.
+
+
+
+. Kostenschätzung für ein Software-Upgrade erstellen:
++
+[source, cli]
+----
+cluster image update -version <package_version_number> -estimate-only
+----
+. Das Software-Upgrade ausführen:
++
+[source, cli]
+----
+cluster image update -version <package_version_number>
+----
++
+Nach jedem Übernahme- und Rückgabevorgang wartet das Upgrade acht Minuten, damit sich Clientanwendungen von der während des Vorgangs auftretenden E/A-Pause erholen können. Wenn Ihre Umgebung mehr oder weniger Zeit für die Stabilisierung des Clients benötigt, können Sie mit dem  `-stabilize-minutes` Parameter eine andere Stabilisierungszeit angeben.
+
++
+[listing]
+----
+cluster1::> cluster image update -version 9.20.1
+
+Starting validation for this update. Please wait..
+
+It can take several minutes to complete validation...
+
+WARNING: There are additional manual upgrade validation checks...
+
+Pre-update Check      Status     Error-Action
+--------------------- ---------- --------------------------------------------
+...
+20 entries were displayed
+
+Would you like to proceed with update ? {y|n}: y
+Starting update...
+
+cluster-1::>
+----
+. Fortschritt der Clusteraktualisierung anzeigen:
++
+[source, cli]
+----
+cluster image show-update-progress
+----
+. Falls Ihr Upgrade aufgrund eines Fehlers pausiert, sind die folgenden Schritte erforderlich:
++
+.. Anzeige des Fehlers und seiner Korrektur:
++
+[source, cli]
+----
+cluster image show-update-progress
+----
+.. Upgrade fortsetzen:
++
+[source, cli]
+----
+cluster image resume-update
+----
+
+
+. Es sollte überprüft werden, ob das Upgrade auf jedem Knoten erfolgreich abgeschlossen wurde.
++
+[source, cli]
+----
+cluster image show-update-progress
+----
++
+[listing]
+----
+cluster1::> cluster image show-update-progress
+
+                                             Estimated         Elapsed
+Update Phase         Status                   Duration        Duration
+-------------------- ----------------- --------------- ---------------
+Pre-update checks    completed                00:10:00        00:02:07
+Data ONTAP updates   completed                01:31:00        01:39:00
+Post-update checks   completed                00:10:00        00:02:00
+3 entries were displayed.
+
+Updated nodes: node0, node1.
+----
+. Eine AutoSupport-Benachrichtigung auslösen:
++
+[source, cli]
+----
+autosupport invoke -node * -type all -message "Finishing_NDU"
+----
++
+Wenn Ihr Cluster nicht für den Versand von AutoSupport-Nachrichten konfiguriert ist, wird eine Kopie der Benachrichtigung lokal gespeichert.
+
+
+
+--
+====
+.Was kommt als Nächstes?
+Wenn Sie Ihre Firmware vorab bereitgestellt haben, kann mit dem  `system node firmware bootmedia show` Befehl überprüft werden, ob die vorgesehene Firmware-Version auf jedem Knoten aktiv ist.

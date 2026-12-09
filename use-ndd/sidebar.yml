@@ -1,8 +1,0 @@
----
-section: use-ndd
-title: Verwendung des Novus Data Director
-entries:
-- title: Informationen zum Novus Data Director
-  url: "/use-ndd/learn-use-ndd.html"
-- title: Systemstatus einer NDD-Instanz prüfen
-  url: "/use-ndd/task-check-health.html"

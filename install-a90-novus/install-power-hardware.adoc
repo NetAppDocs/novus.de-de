@@ -1,0 +1,129 @@
+---
+permalink: install-a90-novus/install-power-hardware.html 
+sidebar: sidebar 
+keywords: aff a90 for netapp novus, novus, front-end switches, power controllers, power on, deployment 
+summary: Frontend Switches und den AFF A90 für NetApp Novus Storage Shelves und Controller einschalten, die Verbindungen überprüfen und die Controller für das NetApp Novus Deployment vorbereiten. 
+---
+= Einschalten eines AFF A90 für das NetApp Novus Storage-System
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Nachdem Sie die Hardware in das Rack eingebaut und die Kabel für Ihr AFF A90 für NetApp Novus Storage-System installiert haben, schalten Sie die Frontend-Switches, Shelves und Controller ein und bereiten dann die Controller für das NetApp Novus Deployment vor.
+
+Wenn Ihre Konfiguration NS224 Storage Shelves umfasst, sollten Sie die Shelves einschalten und ihnen ihre Shelf-IDs zuweisen, bevor Sie die Controller einschalten. Die internen Laufwerke verwenden die feste Shelf-ID 00, deshalb sollten Sie jedem NS224 Shelf eine andere ID zuweisen.
+
+.Bevor Sie beginnen
+* Voraussetzung ist, dass Sie die Rack-Montage, die Vorbereitung der Stromversorgung sowie die HA-, Cluster-, HPS-Netzwerk-, Management- und Storage Shelf-Verkabelung abgeschlossen haben.
+* Es ist sicherzustellen, dass die drei Novus Data Director (NDD) Server installiert, verkabelt und eingeschaltet sind und dass das Betriebssystem und die Netzwerkverbindung auf jedem Server vorbereitet sind. Die NDD Server werden separat vom AFF A90 für NetApp Novus Storage-System installiert, und dieses Thema behandelt sie nicht.
+* Vorausgesetzt werden ein Laptop, Terminal-Emulationssoftware, das mit Ihrem Storage-System gelieferte Konsolenkabel und eine verfügbare IP-Adresse im Management-Subnetz.
+
+
+
+
+[[step-1-power-on-the-front-end-switches]]
+== Schritt 1: Einschalten der Frontend-Switches
+
+Vor dem Einschalten des Storage-Systems sollten die beiden Frontend-Switches eingeschaltet werden. Wenn die Storage Shelves über Storage Switches verbunden werden, sollten auch die beiden Storage Switches eingeschaltet werden. Ihr Netzwerkadministrator führt die Switch-Konfiguration in der Regel durch. Das Deployment von NetApp Novus konfiguriert Ihre Switches nicht. Die Switch-Konfiguration, VLANs, Routen, ACLs und BGP-Peers sollten vor dem Deployment von NetApp Novus abgeschlossen sein.
+
+.Schritte
+. Sind die Frontend-Switches noch nicht eingeschaltet, können die Netzkabel der Switches an die Stromquellen angeschlossen werden.
+. Für jeden Switch ist das Einschalten erforderlich.
+
+
+
+
+[[step-2-power-on-the-storage-shelves]]
+== Schritt 2: Einschalten der Storage Shelves
+
+Wenn Ihre Konfiguration NS224 Storage Shelves umfasst, sollten Sie die Shelves einschalten und jedem Shelf eine eindeutige ID zuweisen, bevor Sie die Controller einschalten, damit Sie jedes Shelf identifizieren können.
+
+.Schritte
+. Die Netzkabel werden in die Netzteile auf jedem Shelf gesteckt und anschließend mit Stromquellen an verschiedenen Stromkreisen verbunden.
+. Sichern Sie die Netzkabel mit der Sicherungsvorrichtung an jedem Netzteil.
+. Die Stromversorgung jedes Shelfs einschalten.
+. Jedes Shelf muss eine eindeutige Shelf-ID erhalten.
++
+Die Shelf-ID 00 ist den internen Laufwerken zugewiesen und darf nicht verwendet werden.
+
+
+
+
+
+[[step-3-power-on-the-controllers]]
+== Schritt 3: Die Controller werden eingeschaltet
+
+Einschalten der Storage Controller.
+
+.Schritte
+. Sie schließen Ihren Laptop an den seriellen Port der Managementplattform an, sodass Sie die Bootsequenz beim Einschalten der Controller überwachen können.
++
+.. Stellen Sie den seriellen Konsolenanschluss am Laptop auf 115.200 Baud mit N-8-1 ein.
++
+
+NOTE: Siehe die Online-Hilfe Ihres Laptops für Anweisungen zur Konfiguration des seriellen Konsolenanschlusses.
+
+.. Ein Ende des mit Ihrem Storage-System gelieferten Konsolenkabels wird mit Ihrem Laptop und das andere Ende mit dem seriellen Konsolenanschluss an Controller A verbunden.
++
+Für die Überprüfung des Startvorgangs auf beiden Controllern ist bei Bedarf ein Zugriff auf die Managementplattform von Controller B einzurichten.
+
+.. Verbinden Sie den Laptop mit dem Switch im Management-Subnetz.
++
+image::../media/drw_a1k_70-90_console_connection_ieops-1702.svg[Konsolenverbindungen]
+
+
+
+. Dem Laptop ist eine TCP/IP-Adresse im Management-Subnetz zuzuweisen.
+. Die beiden Netzkabel werden in die Controller-Netzteile der einzelnen Controller eingesteckt und anschließend mit Stromquellen in unterschiedlichen Stromkreisen verbunden.
++
+Jeder Controller verfügt über zwei Netzteile, sodass ein Storage-System insgesamt vier Netzteile besitzt.
+
++
+image::../media/drw_a1k_70-90_power_source_icon_ieops-1700.svg[AFF A90 für NetApp Novus Stromanschlussdiagramm]
+
++
+** Das System beginnt zu starten. Der erste Startvorgang kann bis zu acht Minuten dauern.
+** Die LEDs blinken auf und die Lüfter starten, was darauf hinweist, dass die Controller eingeschaltet werden.
+** Die Lüfter können beim Anlaufen sehr laut sein, das ist aber normal.
+
+
+. Sichern Sie die Netzkabel mit der Sicherungsvorrichtung an jedem Netzteil.
+. Auf der Managementplattform beider Controller lassen sich der Startvorgang und etwaige Fehler überwachen.
+
+
+
+
+[[step-4-verify-the-connections]]
+== Schritt 4: Verbindungen überprüfen
+
+Nach dem Start der Controller ist eine Überprüfung der HPS Netzwerk- und Managementverbindungen erforderlich.
+
+.Schritte
+. An den Frontend Switches muss sichergestellt werden, dass die HPS Netzwerkverbindungen jedes Controllers an beiden Switches mit 400GbE ausgehandelt werden.
+. Die Controller müssen Ihr Managementnetzwerk erreichen können.
+
+
+
+
+[[step-5-prepare-for-the-netapp-novus-deployment]]
+== Schritt 5: Vorbereitung auf das NetApp Novus Deployment
+
+Nach dem Einschalten Ihres Storage-Systems bereiten Sie die Controller für das NetApp Novus Deployment vor.
+
+.Schritte
+. Zugriff auf den BMC jedes Controllers und Zuweisung der Knotenverwaltungs-IP-Adresse.
+. Festlegen der Anmeldeinformationen für die Knotenverwaltung.
++
+Das NetApp Novus Deployment setzt voraus, dass auf allen Knoten dieselben Anmeldeinformationen verwendet werden.
+
+. Es ist sicherzustellen, dass der Deployment-Host die Managementoberflächen beider Controller erreichen kann.
+. Die Controller sollten nicht geclustert sein.
++
+Bei einem Standard AFF A90 System wird das Verfahren zur manuellen Cluster-Erstellung nicht fortgesetzt. Das NetApp Novus Deployment erstellt für jedes HA-Paar einen ONTAP Cluster mit zwei Nodes, erstellt die Storage-Exporte und die Metadaten-Services und registriert die Exporte im Novus Namespace.
+
+
+
+.Was kommt als Nächstes?
+Nachdem Sie Ihr AFF A90 für NetApp Novus Storage-System eingeschaltet und die Controller vorbereitet haben, setzen Sie NetApp Novus ein.

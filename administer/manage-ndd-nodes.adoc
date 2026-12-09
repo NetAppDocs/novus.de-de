@@ -1,0 +1,168 @@
+---
+sidebar: sidebar 
+permalink: administer/manage-ndd-nodes.html 
+keywords: novus, novus data director, ndd, node, status, view, remove, drain, force-remove, node leave 
+summary: Anzeige des Status der Novus Data Director Knoten in einem Novus Cluster sowie dauerhafte Entfernung eines Knotens nach einem Ausfall oder im Notfall. 
+---
+= Novus Data Director Knoten anzeigen und entfernen
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Sie können den Status der Novus Data Director (NDD) Knoten einsehen, um festzustellen, ob Ihr Cluster fehlerfrei ist, und Knoten entfernen, die fehlerhaft sind oder nicht mehr benötigt werden.
+
+.Bevor Sie beginnen
+Sie haben Zugriff auf die NDD Befehlszeilenschnittstelle.
+
+
+
+[[view-ndd-node-status]]
+== NDD Knotenstatus anzeigen
+
+Die Statusanzeige der NDD Knoten zeigt, welche Knoten Metadatenverkehr verarbeiten und ob der Cluster ordnungsgemäß funktioniert. Sie ist für Ursachenanalyse und Break-Fix-Arbeiten geeignet.
+
+.Schritte
+. Der Status aller Knoten:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- status
+----
+. Optional lässt sich der Status eines Knotens prüfen:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> --host <node-address> -- status
+----
+. Mandanten auflisten:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- tenant list
+----
+. Auflistung der Datenserver, die der Namespace bereitstellt:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- ds list
+----
+. Die Live-Metriken, einschließlich Bereitschaft und Backend Systemstatus, können angezeigt werden:
++
+[source, cli]
+----
+ndd-admin namespace mds-top --namespace <namespace>
+----
++
+Um die Ansicht alle zwei Sekunden zu aktualisieren, wird dem Befehl  `-- -w 2` hinzugefügt.
+
+
+
+
+
+[[remove-an-ndd-node]]
+== Entfernung eines NDD-Knotens
+
+Das Entfernen eines NDD Knotens nimmt ihn aus dem Novus Cluster heraus. Die passende Variante richtet sich nach dem Zustand des Knotens: dauerhafte Entfernung eines fehlerfreien Knotens, Entfernung eines Knotens, der bekanntermaßen nicht reagiert, oder Notfallentfernung.
+
+
+CAUTION: Das Entfernen eines Knotens ist destruktiv. Nach einer permanenten Entfernung `ndd-admin` gibt es keinen Befehl, um den Host aus den verbleibenden Knoten zu entfernen.
+
+.Bevor Sie beginnen
+Bestätigen, dass der Cluster gesund ist:
+
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- doctor
+----
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
+----
+
+
+[[remove-a-healthy-ndd-node-permanently]]
+=== Einen gesunden NDD-Knoten dauerhaft entfernen
+
+Bevor Sie einen funktionsfähigen Knoten entfernen, sollten Sie seine Aufgaben bei der Metadatenbereitstellung auf einen anderen funktionsfähigen Knoten übertragen, damit der Namespace weiterhin bereitgestellt wird.
+
+
+CAUTION: Die Verantwortung für die Metadatenbereitstellung eines NDD-Knotens, der den Namespace Root besitzt, kann nicht übertragen werden. Zuerst muss die Eigentümerschaft des Roots übertragen werden, oder es muss eine Ausfallzeit eingeplant werden.
+
+.Schritte
+. Teilbäume vom Knoten weg verschieben:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- node drain --drain <node_id>
+----
+. Abwarten, bis die Migration im Leerlauf ist:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- migration progress
+----
+. Bestätigung, dass dem Knoten nichts gehört:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- subtree owned <mds_id>
+----
+. Entfernung des Knotens:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- node leave <mds_id>
+----
+. Es ist zu überprüfen, ob der Cluster fehlerfrei funktioniert:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- doctor
+----
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
+----
+
+
+
+
+[[remove-an-unhealthy-ndd-node-that-is-known-to-be-nonresponsive]]
+=== Entfernung eines NDD Knotens mit schlechtem Systemstatus, von dem bekannt ist, dass er nicht reagiert
+
+Wenn ein Knoten fehlerhaft wird und den Heartbeat seines Metadaten-Service verliert, verliert er auch die Fähigkeit, seine Zuständigkeiten für die Bereitstellung von Metadaten auf einen anderen Knoten zu übertragen. In diesem Fall wird ein anderer betriebsbereiter Knoten verwendet, um den fehlerhaften, nicht reagierenden Knoten aus dem Cluster zu entfernen.
+
+.Schritte
+. Es ist zu prüfen, ob ein betriebsbereiter Knoten noch antwortet. Vor dem Ausführen des Befehls ist  `<operational-host>` durch die Adresse des betriebsbereiten Knotens zu ersetzen:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> --host <operational-host> -- cluster status
+----
+. Entfernung des nicht reagierenden Knotens vom betriebsbereiten Knoten. Ersetzung von `<mds_id>` durch die ID des nicht reagierenden Knotens:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> --host <operational-host> -- node force-remove <mds_id>
+----
+
+
+
+
+[[remove-an-ndd-node-in-an-emergency]]
+=== Entfernung eines NDD Knotens im Notfall
+
+Es empfiehlt sich, die Zuständigkeiten eines Knotens für die Bereitstellung von Metadaten auf einen anderen betriebsbereiten Knoten zu übertragen, bevor der Knoten aus dem Cluster entfernt wird. Ein Knoten sollte nur im Notfall ohne vorherige Übertragung seiner Zuständigkeiten für die Bereitstellung von Metadaten entfernt werden.
+
+.Schritte
+. Entfernung des Knotens von einem betriebsbereiten Knoten. Vor dem Ausführen des Befehls müssen `<operational-host>` und `<mds_id>` durch die Adresse des betriebsbereiten Knotens bzw. die ID des zu entfernenden Knotens ersetzt werden:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namesapce> --host <operational-host> -- node force-remove <mds_id>
+----
+

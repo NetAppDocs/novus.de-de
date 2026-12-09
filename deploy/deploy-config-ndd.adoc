@@ -1,0 +1,109 @@
+---
+sidebar: sidebar 
+permalink: deploy/deploy-config-ndd.html 
+keywords: novus, deploy manager, ndd, novus data director, provision, tenants, namespace, site configuration, ebgp, vlan 
+summary: 'Mit dem Novus Deploy Manager wird die Novus Data Director (NDD) Software auf Ihren NDD Servern installiert, die Mandanten werden konfiguriert, und die Server werden für Novus Storage mit dem AFF A90 verbunden. Wenn das Deployment abgeschlossen ist, verfügt jeder Mandant über einen Namespace, den Storage Clients über NFS v4 einbinden können.' 
+---
+= Deployment der Novus Data Director Software
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Mit dem Novus Deploy Manager wird die Novus Data Director (NDD) Software auf Ihren NDD Servern installiert, die Mandanten werden konfiguriert, und die Server werden für Novus Storage mit dem AFF A90 verbunden. Wenn das Deployment abgeschlossen ist, verfügt jeder Mandant über einen Namespace, den Storage Clients über NFS v4 einbinden können.
+
+.Über diese Aufgabe
+Der Deploy Manager führt folgende Aufgaben aus:
+
+* Installiert die NDD-Software auf jedem NDD-Server
+* Bereitet den Storage für den Metadatendienst auf jedem Server vor
+* Konfiguration des eBGP- und VLAN-Netzwerks auf jedem Server
+* Verbindet die NDD Server (die Metadatenebene) mit dem AFF A90 für Novus Volumes (die Datenebene)
+* Stellt jedem Mandanten einen Namespace bereit
+* Das Deployment löscht die Laufwerke, die Sie auf jedem NDD-Server auswählen. Zur Auswahl sollten nur ungenutzte Laufwerke kommen.
+* Die Details eines Deployment können nur bearbeitet werden, solange es noch nicht abgeschlossen ist und nicht ausgeführt wird.
+* Wenn ein Deployment fehlschlägt, muss die Ursache behoben und das Deployment erneut ausgeführt werden. Bereits abgeschlossene Schritte werden nicht wiederholt.
+
+
+.Bevor Sie beginnen
+Voraussetzung ist, dass Sie die Vorbereitungen in xref:./learn-deploy.adoc[Informationen zum Deployment von Novus] für die NDD-Server, das Netzwerk und die Standortinformationen abgeschlossen haben. Zusätzlich benötigen Sie Folgendes:
+
+* Die NDD Server müssen unter RHEL 9.8 oder höher mit NFS v4 laufen.
+* Deploy Manager ist installiert und läuft. Weitere Informationen hierzu finden Sie in xref:./deploy-install.adoc[Installation und Start von Novus Deploy Manager].
+* Mindestens ein AFF A90 für den Novus-Cluster befindet sich im Bereitschaftsstatus. Weitere Informationen finden sich in xref:./deploy-config-ods.adoc[Konfiguration eines AFF A90 für einen Novus ONTAP Datenserver-Cluster].
+* Es stehen ausreichend nicht zugewiesene AFF A90 for Novus Knoten zur Verfügung, um das Durchsatzziel jedes Mandanten zu erreichen. Jeder AFF A90 for Novus Knoten bietet bis zu 50 GB/s, und ein Knoten, der einem Mandanten zugewiesen ist, kann nicht von einem anderen Mandanten genutzt werden.
+* Für jeden Mandanten werden drei NDD-Server benötigt: ein primärer Server und zwei Replikate. Die Management-IP-Adresse jedes Servers ist zu notieren. Deploy Manager verwendet diese drei Adressen, um den Mandanten zu provisionieren.
+* Ein Mandantenname und IP-Adressen, die noch nicht im Deploy Manager verwendet werden. Ein doppelter Name oder eine doppelte IP-Adresse wird abgelehnt.
+* Der SSH-Benutzername und das Passwort für die NDD-Server.
+* Der Zieldurchsatz in GB/s für jeden Mandanten.
+* Optional: Bis zu drei Client-IP-Adressen pro Mandant. Deploy Manager speichert diese Adressen nur zu Referenzzwecken.
+
+
+.Schritte
+. In einem Browser zum Deploy Manager navigieren und anmelden:
++
+`\https://<host_name_or_ip>:5011`
+
+. Im linken Bereich erfolgt die Auswahl von *Novus Data Directors*.
+. Auf der rechten Seite der Seite erfolgt die Auswahl von *Provision Novus Data Director*.
+. Die Mandanten hinzufügen, die Sie einsetzen möchten.
+. Nun folgt die Eingabe der Standortkonfiguration für die NDD-Server.
++
+Verwendet werden die Informationen, die Sie in xref:./learn-deploy.adoc[Informationen zum Deployment von Novus] erfasst haben, darunter die Serveradressen, der SSH-Benutzer, die Laufwerke, die Netzwerkschnittstellen und die eBGP-Einstellungen.
+
+. Neben dem ersten Tenant kann die Option *Details hinzufügen* ausgewählt werden.
+. Details für den Mandanten:
++
+[cols="1,3"]
+|===
+| Artikel | Was Sie bereitstellen 
+
+
+| Name | Der Name des Mandanten. 
+
+
+| Managementadressen | Die Management-IP-Adressen des primären Servers, der Replik 1 und der Replik 2. Der primäre Server ist der erste der drei. 
+
+
+| Client-seitige Adressen | Die für Clients bestimmten IP-Adressen des primären Servers, von Replik 1 und von Replik 2. 
+
+
+| SSH Zugangsdaten | Der SSH-Benutzername und das Passwort für die NDD-Server. 
+
+
+| Durchsatzziel | Der Zieldurchsatz in GB/s. Das Ziel bestimmt, wie viele AFF A90 for Novus nodes Deploy Manager für den Mandanten reserviert. 
+
+
+| AFF A90 für Reservierungen von Novus Nodes | Das AFF A90 ist für Novus Knoten vorgesehen, die dem Mandanten dienen. Knoten, die bereits von einem anderen Mandanten genutzt werden, werden nicht angeboten. 
+|===
++
+
+NOTE: Der Durchsatz sieht AFF A90 für Novus Knoten mit bis zu 50 GB/s pro Knoten vor. Deploy Manager lehnt einen Mandanten ab, wenn nicht genügend freie Knoten verbleiben, um das Ziel zu erreichen.
+
+. *Speichern* auswählen.
+. Die Schritte 6 bis 9 sind für jeden weiteren Mandanten zu wiederholen.
+. Die Standortkonfiguration und die Details der einzelnen Mandanten werden überprüft.
++
+Zum Ändern eines Werts steht *Details bearbeiten* zur Verfügung.
+
+. Wählen Sie *Deploy* aus.
+. Im Deployment-Fenster lässt sich der Fortschritt überwachen.
++
+Das Fenster listet jeden einzelnen Schritt während der Ausführung auf.
+
+. Nach Abschluss des Deployments erfolgt die Überprüfung des Ergebnisses.
++
+Bei erfolgreichem Deployment schließt sich das Bereitstellungsfenster automatisch, und jeder Mandant erscheint in der Inventartabelle auf der Seite *Novus Data Directors* mit dem Status *Ready*.
+
++
+Wenn das Deployment fehlschlägt, lautet der Status *Fehlgeschlagen* und im Fortschrittsfenster wird der Schritt angezeigt, der fehlgeschlagen ist. Nach Behebung des Problems kann das Deployment erneut gestartet werden.
+
+. Optional: Überprüfen, ob ein Client den Namespace erreichen kann. Auf einem Storage-Client den Namespace mithilfe der virtuellen IP-Adresse des Mandanten einbinden und anschließend eine Datei darauf schreiben:
++
+`mount -t nfs4 -o proto=tcp,minorversion=1 <tenant_vip>:/ /mnt/<tenant>`
+
+
+
+.Was kommt als Nächstes
+Sobald sich die Mandanten im Status _Ready_ befinden, muss sichergestellt sein, dass der Cluster fehlerfrei ist und Clients in den Namespace schreiben können.

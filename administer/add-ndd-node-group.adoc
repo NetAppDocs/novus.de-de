@@ -1,0 +1,78 @@
+---
+sidebar: sidebar 
+permalink: administer/add-ndd-node-group.html 
+keywords: novus, novus data director, ndd, node group, add, host prepare, namespace apply 
+summary: Das Hinzufügen einer Knotengruppe von Novus Data Director Knoten zu einem bestehenden Novus Cluster erweitert dessen Metadatenkapazität oder ersetzt ausgefallene Knoten. 
+---
+= Hinzufügen einer Novus Data Director Knotengruppe zu einem Novus Cluster
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Das Hinzufügen einer Knotengruppe von Novus Data Director (NDD) Knoten zu einem vorhandenen Novus Cluster ermöglicht es, die Größe des Clusters zu ändern oder ausgefallene Knoten zu ersetzen.
+
+.Bevor Sie beginnen
+Passwordless `sudo` funktioniert von einem bestehenden NDD-Knoten auf den neuen Host.
+
+.Schritte
+. Es ist zu überprüfen, ob der Cluster fehlerfrei funktioniert:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- doctor
+----
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- cluster status
+----
+. Hinzufügen des neuen Hosts zur Site-Konfiguration:
++
+.. Den Host an die Hostliste anhängen.
+.. Hinzufügen des Hosts zu den Netzwerkdomänen-Anhängen des Namespace.
+.. Das Anhängen des Hosts an die Datenhosts des Metadatenspeichers erfolgt in Vielfachen der Replikatanzahl.
+.. Den Host zu den MDS Hosts des Protokolldienstes hinzufügen.
++
+Die vorhandenen Einträge bleiben in ihrer Reihenfolge erhalten. Die Listen können nur ergänzt werden.
+
+
+
+. Nur der neue Host ist vorzubereiten:
++
+[source, cli]
+----
+ndd-admin host prepare --config site.py --host <new-host-address> --packages-dir /root/rpms --yes
+----
+. Vorschau der Änderung:
++
+[source, cli]
+----
+ndd-admin namespace apply --config site.py --namespace <namespace> --check
+----
+. Anwenden der Änderung:
++
+[source, cli]
+----
+ndd-admin namespace apply --config site.py --namespace <namespace> --yes
+----
++
+Der Befehl „apply“ fügt den neuen Host in den Namespace ein. Die Knoten, die sich bereits im Namespace befinden, werden nicht erneut eingesetzt. Nach Abschluss wird eine Meldung wie die folgende angezeigt, wobei `N` die Generationsnummer ist:
+
++
+[listing]
+----
+Applied namespace <namespace> (generation N)
+----
+. Überprüfen Sie, ob der neue Knoten aktiv ist:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- status
+----
+
+
+.Ergebnis
+In der Statusausgabe befindet sich jeder Knoten, einschließlich des neuen, im neuen Lebenszykluszustand, und die Prüfungen verlaufen erfolgreich.

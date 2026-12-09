@@ -1,0 +1,63 @@
+---
+sidebar: sidebar 
+permalink: use/provision-ndd-deployment.html 
+keywords: novus, deploy manager, tenant, novus data director, ndd, provision, delete, provision 
+summary: Für einen Mandanten können Sie ein Novus Data Director Deployment provisionieren, AFF A90 Knoten für den erforderlichen Durchsatz reservieren und das Deployment löschen, wenn Sie es nicht mehr benötigen. 
+---
+= Provisionierung eines Novus Data Director Deployment für einen Mandanten
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Bereitstellung eines Novus Data Director (NDD) Deployment und Zuweisung von AFF A90 für NetApp Novus nodes an einen Mandanten, damit der Mandant den benötigten Durchsatz erhält.
+
+Die Provisionierung eines NDD Deployment reserviert AFF A90 für NetApp Novus Nodes für den Mandanten. Der eingegebene Durchsatz bestimmt, wie viele Nodes erforderlich sind, mit bis zu 50 GB/s pro Node.
+
+.Bevor Sie beginnen
+* Sie sind bei Novus Deploy Manager angemeldet.
+* Mindestens ein AFF A90 für das NetApp Novus Deployment wurde erfolgreich abgeschlossen. Weitere Informationen unter link:../administer/manage-a90-systems.html["AFF A90 für NetApp Novus Systeme verwalten"].
+* Sie benötigen ausreichend freie NDD-Knoten für den erforderlichen Durchsatz. Ein Knoten, der einem anderen Mandanten zugewiesen ist, kann nicht verwendet werden.
+* Die drei NDD-Hosts, ein primärer Host und zwei Replikate, müssen per SSH von der Managementplattform aus erreichbar sein.
+* Das NDD Paket muss auf den Hosts für die Installation verfügbar sein.
+
+
+.Schritte
+. *Novus Data Director* wird geöffnet.
+. Auszuwählen ist *Provision Novus Data Director*.
+. Den Mandantennamen und die erforderlichen Informationen eingeben und anschließend *Speichern* auswählen.
++
+** Die Provisionierung verwendet die drei Management IPs. Optional ist die Eingabe von bis zu drei Client IPs möglich. Client IPs werden nur zu Referenzzwecken gespeichert.
+
+
+. Für NetApp Novus Cluster erfolgt zunächst die Auswahl von AFF A90 und anschließend die Auswahl der Knoten.
++
+Der von Ihnen eingegebene Durchsatz bestimmt die Anzahl der benötigten Knoten. Knoten, die bereits einem anderen Mandanten zugewiesen sind, werden nicht angeboten.
+
+. Überprüfung Ihrer Eingaben.
++
+Sie können keinen doppelten Mandantennamen, keine doppelte IP, keine falsche Knotenanzahl oder einen bereits reservierten Knoten verwenden.
+
+. Nach der Überprüfung Ihrer Einträge erfolgt das Absenden.
+
+
+.Ergebnis
+Wenn die Provisionierung abgeschlossen ist, zeigt das Deployment eine grüne Statuskennzeichnung und eine Liste der abgeschlossenen Schritte an. Wenn die Provisionierung fehlschlägt, lautet der Status *Failed*, und der Fortschrittsdialog zeigt den fehlgeschlagenen Schritt an.
+
+
+
+[[delete-an-ndd-deployment]]
+== Löschen eines NDD Deployment
+
+Das Löschen eines NDD Deployment gibt die Knoten frei, die dem Mandanten zugewiesen waren. Es gibt keinen separaten Schritt, mit dem nur die Zuordnung der Knoten aufgehoben wird.
+
+
+NOTE: Nach Abschluss eines Deployments kann der Mandant nicht mehr geändert werden. Beim Löschen wird nur der Novus Deploy Manager Eintrag entfernt. NDD bleibt auf den drei Hosts installiert.
+
+.Schritte
+. *Novus Data Director* wird geöffnet.
+. Das Deployment auswählen, das Sie löschen möchten.
+. Wählen Sie *Delete*.
+

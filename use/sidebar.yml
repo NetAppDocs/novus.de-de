@@ -1,0 +1,12 @@
+---
+section: use
+title: Verwendung von Novus
+entries:
+- title: Bereitstellung eines NDD Deployment für einen Novus-Mandanten
+  url: "/use/provision-ndd-deployment.html"
+- title: Einen globalen Namespace für einen Mandanten erstellen
+  url: "/use/create-tenant-global-namespace.html"
+- title: Festlegen der Kapazität für einen Mandanten Namespace
+  url: "/use/set-tenant-capacity.html"
+- title: Festlegen der QoS für einen Mandanten Namespace
+  url: "/use/set-tenant-qos.html"

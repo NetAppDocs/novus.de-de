@@ -1,0 +1,111 @@
+---
+permalink: install-a90-novus/a90-novus-cable-overview.html 
+sidebar: sidebar 
+keywords: aff a90 for netapp novus, novus, cable, overview, cabling, hardware, switches, switchless, controllers 
+summary: Übersicht über unterstützte Frontend-Switches, Kabeltypen und Anschlüsse der NS224 Storage Shelf für die Verkabelung Ihres AFF A90 für das NetApp Novus Storage-System. 
+---
+= Unterstützte Konfigurationen für Ihr AFF A90 für NetApp Novus Storage-System
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Informationen zu den unterstützten Hardwarekomponenten und Verkabelungsoptionen für das AFF A90 für das NetApp Novus Storage-System, einschließlich kompatibler Frontend Switches, NS224 Storage Shelves und der Kabeltypen, die für eine ordnungsgemäße Systemeinrichtung erforderlich sind.
+
+
+
+[[supported-aff-a90-for-netapp-novus-cabling-configuration]]
+== Unterstützte AFF A90 für die NetApp Novus Verkabelungskonfiguration
+
+Der AFF A90 für das NetApp Novus Storage-System ist der ONTAP Datenserver in einem Novus Deployment. Das Deployment erfordert mindestens zwei Controller, die ein HA-Paar bilden. Jedes HA-Paar ist ein Cluster ohne Switches mit zwei Nodes. Die Controller sind für HA- und Cluster-Datenverkehr direkt miteinander verbunden und für den Datenverkehr über zwei Frontend-Switches angeschlossen. Die Frontend-Switches sind die storageseitigen Leaf-Switches des High-Performance-Storage-Netzwerks (HPS), das den Datenverkehr zwischen den Controllern und den Novus Data Director (NDD) Servern überträgt.
+
+Die Ports e8a (Steckplatz 8) und e11a (Steckplatz 11) an jedem AFF A90 für NetApp Novus Controller arbeiten mit 400GbE und sind mit separaten Frontend-Switches verbunden. Jeder Frontend-Switch ist mit beiden Spine-Switches des HPS-Netzwerks verbunden und stellt so redundante Pfade zwischen den Controllern und den NDD-Servern bereit. Die Spine-Switches sind über die Leaf-Switches auf der anderen Seite der Spine-Switches mit den NDD-Servern verbunden. Ein Beispiel für die HPS Netzwerkarchitektur ist unter link:../get-started/deployment-example.html["Beispiel für ein Novus Storage-System Deployment"] zu finden. Die Verbindungsschritte sind unter link:install-cable.html["Verkabelung des AFF A90 für die Netzwerkkonnektivität mit der NetApp Novus Hardware"] zu finden.
+
+
+NOTE: Das AFF A90 für NetApp Novus Storage-System unterstützt nur HA- und Clusterverbindungen ohne Switches. Für Cluster oder HA darf kein Switch verwendet werden. Ohne Switches gilt nur für die HA- und Clusterverbindungen. Für den Datenverkehr muss weiterhin jeder Controller mit zwei Frontend-Switches im HPS-Netzwerk verbunden sein.
+
+Jedes AFF A90 for NetApp Novus HA pair unterstützt außerdem ein oder zwei NS224 Storage Shelves. Jeder Controller wird direkt mit den NSM-Modulen auf den Shelves verkabelt, sodass für die Shelf-Verbindungen kein Switch verwendet wird. Als zusätzliche Option können die Controller und Shelves über ein Paar Storage Switches verkabelt werden, um weitere Shelves anzuschließen. Die Storage Switches sind von den Frontend Switches getrennt.
+
+image:../media/drw_a90_novus_cable_overview_ieops-3154.svg["AFF A90 für NetApp Novus Storage-System, Beispielverkabelung, Breite=1000px"]
+
+
+
+[[ndd-server-connections]]
+== NDD Serververbindungen
+
+Die NDD-Server sind separat von den Controllern verkabelt, und die in diesem Thema für die Controller aufgeführten Kabel gelten nicht für sie. Die NDD-Server sind nicht direkt mit den Controllern verbunden. Jeder der mindestens drei NDD-Server ist über seine zwei 400GbE NICs mit zwei verschiedenen Leaf-Switches im HPS-Netzwerk verbunden, sodass der Ausfall einer Verbindung oder eines Switches den Zugriff nicht unterbricht. Das Fabric muss sicherstellen, dass jeder NDD-Server die Daten-LIFs der Controller erreichen kann. Clients übertragen Dateidaten dann direkt an die Controller, nicht über die NDD-Server.
+
+Für die Namen der NDD-Serverschnittstellen, Switch-Ports und Kabelteilenummern ist der genehmigte Standortverkabelungsplan zu verwenden. Informationen zu den NDD-Anforderungen finden Sie im Abschnitt zu Novus Data Director in link:../get-started/requirements.html#novus-data-director["Novus Anforderungen"].
+
+
+
+[[ndd-server-hardware-specifications]]
+== NDD Server Hardware-Spezifikationen
+
+Die NDD-Server sind qualifizierte x86-Server von Drittanbietern. Jeder NDD-Server muss die folgenden Hardware-Spezifikationen erfüllen.
+
+[cols="1,2"]
+|===
+| Komponente | Spezifikation 
+
+
+| CPU | x86-Prozessor mit einem Sockel und 128 Kernen 
+
+
+| Arbeitsspeicher | 1 TB RAM 
+
+
+| Netzwerkschnittstellenkarten (NICs) für Storage Fabrics | Zwei 400GbE-Ports für jeden NDD Server 
+
+
+| Metadatenpersistenz | Lokale NVMe-Laufwerke 
+
+
+| NVMe Schutz | Gespiegelt (RAID1) 
+
+
+| Sicherheitshardware | Trusted Platform Module (TPM) zum Speichern der Metadatenverschlüsselungsschlüssel 
+
+
+| Bereitstellungseinheit | Drei NDD-Server für jede Knotengruppe 
+|===
+
+
+[[supported-hardware-components]]
+== Unterstützte Hardwarekomponenten
+
+Übersicht über die kompatiblen Frontend-Switches und Kabeltypen für das AFF A90 für das NetApp Novus Storage-System.
+
+[cols="2,2,3,6"]
+|===
+| *Controller-Shelf* | *Platten-Shelf* | *Unterstützte Switches* | *Unterstützte Kabel* 
+
+
+ a| 
+* AFF A90 für NetApp Novus
+
+ a| 
+NS224
+ a| 
+* Kompatible 100G/400G Frontend Switches
+* Storage-Switches für switch-verbundene Storage Shelves.
++
+
+NOTE: Informationen zu unterstützten Switches enthält  https://hwu.netapp.com["NetApp Hardware Universe"^].
+
+
+ a| 
+* 400GbE QSFP112 DR4 Optiken mit MPO-12 APC Faser (HA Verbindungen)
+* 100GbE QSFP-zu-QSFP Kupfer-Direktanschlusskabel (Clusterverbindungen)
+* 100GbE-Kabel (Verbindungen vom Shelf zum Controller)
+* 100GbE-Kabel (Verbindungen vom Controller und Disk Shelf zum Storage Switch, für an Switches angeschlossene Storage Shelves)
+* 400GbE QSFP112 DR4 Optiken mit MPO-12 APC-Faser (Controller-zu-Frontend Switch-Verbindungen im HPS-Netzwerk)
+* RJ-45-Kabel für Managementverbindungen
+
+
+|===
+Die Bestätigung der Kabelteilenummern für Ihre Konfiguration erfolgt in der https://hwu.netapp.com["NetApp Hardware Universe"^].
+
+.Was kommt als Nächstes?
+Nach Überprüfung der unterstützten Systemkonfiguration und Hardwarekomponenten, link:install-network-reqs.html["Überprüfung der Netzwerkanforderungen für Ihr AFF A90 für das NetApp Novus Storage-System"].

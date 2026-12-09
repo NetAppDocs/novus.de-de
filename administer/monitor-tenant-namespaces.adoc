@@ -1,0 +1,98 @@
+---
+sidebar: sidebar 
+permalink: administer/monitor-tenant-namespaces.html 
+keywords: novus, tenant, namespace, ndd-admin, list, monitor, health, performance, update, pause, resume, backup, rotate key, delete 
+summary: Mit dem Befehl ndd-admin können Sie Novus Mandanten und Namespaces auflisten sowie die Nutzung, den Systemstatus und die Performance der Mandanten Namespaces überwachen. 
+---
+= Überwachung von Novus Mandanten-Namespaces
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Zur Inventarisierung von Mandanten, zur Kapazitätsplanung und zum Ermitteln der Ursache langsamer Performance dient die Überwachung der Novus Mandanten-Namespaces.
+
+.Über diese Aufgabe
+Ein Mandant verfügt über einen globalen Namespace, daher stehen ein Namespace und eine Mandanteninstanz in einer Eins-zu-eins-Beziehung.
+
+.Bevor Sie beginnen
+Sie benötigen Zugriff auf die Befehlszeilenschnittstelle von Novus Data Director (NDD).
+
+
+
+[[list-tenants-and-namespaces]]
+== Auflisten von Mandanten und Namespaces
+
+Die Auflistung von Mandanten und Namespaces liefert Ihnen eine Übersicht der Mandanten in Ihrem Deployment und zeigt an, wo jeder Namespace bereitgestellt wird. Sie können diese Übersicht für die Bestandsaufnahme, die Ursachenanalyse und die Fehlerbehebung nutzen.
+
+.Schritte
+. Aufgeführt sind die Mandanten mit ihrem Namen, Status und ihrer virtuellen IP-Adresse:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- tenant list
+----
++
+Ein Status von `inactive` bedeutet, dass der Daemon des Mandanten nicht ausgeführt wird.
+
+. Auflistung der Datenserver:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- ds list
+----
+
+
+
+
+[[monitor-tenant-namespace-usage-and-health]]
+== Überwachung der Nutzung und des Systemstatus des Mandanten-Namespaces
+
+Die Überwachung des Namespace eines Mandanten zeigt den Systemstatus der NDD-Instanz sowie, wie viel von ihrem Kontingent und ihrer Kapazität der Mandant nutzt. Sie dient der routinemäßigen Überwachung, der Kapazitätsplanung und der Ursachenanalyse.
+
+.Schritte
+. Status von Head und Cluster prüfen:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- status
+----
+. Mandantenzustände:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- tenant list
+----
+. Die Details des Mandanten:
++
+[source, cli]
+----
+ndd-admin namespace mds-admin --namespace <namespace> -- tenant show <tenant-name>
+----
+. Live-Metriken für den Namespace:
++
+[source, cli]
+----
+ndd-admin namespace mds-top --namespace <namespace>
+----
+
+
+
+
+[[monitor-tenant-namespace-performance]]
+== Überwachung der Performance des Namespace des Mandanten
+
+Die Performance-Überwachung zeigt, wie sich die Metadatenoperationen, Layoutberechtigungen und der Systemstatus des Datenservers eines Mandanten verhalten. Mithilfe dieser Überwachung lässt sich die Ursache für einen langsamen Mandanten oder Client auf den NDD, den Datenserver oder den Client eingrenzen.
+
+.Schritte
+. Anzeige der Live-Performance des Namespace mit Aktualisierung alle zwei Sekunden:
++
+[source, cli]
+----
+ndd-admin namespace mds-top --namespace <namespace> -- -w 2
+----
+. In der Ausgabe sind die Metadatenoperationen, Layoutberechtigungen und der Systemstatus des Datenservers aufgeführt.
+. Anhand eines Vergleichs der Ergebnisse mit der erwarteten Performance des Mandanten lässt sich bestimmen, ob die Verlangsamung im NDD, im Datenserver oder im Client liegt.
+

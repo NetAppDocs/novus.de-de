@@ -1,0 +1,38 @@
+---
+sidebar: sidebar 
+permalink: use/set-tenant-qos.html 
+keywords: QoS, read throughput, write throughput, tenant, Deploy Manager 
+summary: In Deploy Manager erfolgt beim Hinzufügen des Mandanten die Festlegung des Lese- und Schreibdurchsatzes für einen Mandanten Namespace, damit der Mandant die ihm zugewiesene Performance erhält. 
+---
+= Festlegen der QoS für einen Novus Mandanten Namespace
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Wenn für einen bestehenden Mandanten eine garantierte Performance erforderlich ist, sollte für den Namespace des Mandanten der Lese- und Schreibdurchsatz als Quality of Service (QoS) festgelegt werden.
+
+.Über diese Aufgabe
+Ein Mandant ist ein Namespace. Die QoS-Einstellungen für den Namespace sind die Werte für *Lesedurchsatz* und *Schreibdurchsatz* in den *Mandantendetails*.
+
+Novus Deploy Manager legt eine gemeinsame QoS-Obergrenze für die SVM des Mandanten und eine QoS-Untergrenze für jedes FlexVol volume fest.
+
+Ein Knoten kann einen Lesedurchsatz von bis zu 50 GB/s und einen Schreibdurchsatz von bis zu 15 GB/s erreichen. Wenn Sie beispielsweise beide Knoten auswählen, zeigt der Cluster einen Lesedurchsatz von 100 GB/s und einen Schreibdurchsatz von 30 GB/s an.
+
+.Schritte
+. Der Novus Deploy Manager wird geöffnet.
+. Auf der Seite *Konfigurieren* erfolgt unter *Mandanten* die Auswahl von *Details hinzufügen*.
++
+Wenn der Namespace für einen neuen Mandanten vorgesehen ist, erfolgt zuerst die Auswahl von *Mandant hinzufügen*.
+
+. In den *Mandantendetails* ist unter *Namespace* die Option *Neuen ODS-Mandanten erstellen* zu wählen.
+. Auszuwählen sind der ONTAP Datenservercluster und die Knoten.
+. Die Werte für *Lesedurchsatz (GB/s)* und *Schreibdurchsatz (GB/s)* werden eingegeben.
+. Einzugeben sind der SVM-Name, die Datenports, das Subnetz, das Gateway und die LIF-Adressen.
+. *Speichern* auswählen.
+
+
+.Ergebnis
+Deploy Manager legt eine gemeinsame QoS-Obergrenze für die SVM des Mandanten und eine QoS-Untergrenze für jedes FlexVol volume fest.

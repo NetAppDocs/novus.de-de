@@ -1,0 +1,44 @@
+---
+sidebar: sidebar 
+permalink: use/create-tenant-global-namespace.html 
+keywords: global namespace, tenant, Novus Data Director, onboard tenant 
+summary: Für einen neuen Mandanten in Novus Data Director einen globalen Namespace erstellen, sodass der Mandant über einen eigenen Daemon, ein eigenes Schema und eine eigene VIP verfügt und zum Mounten bereit ist. 
+---
+= Einen globalen Namespace für einen Novus Mandanten erstellen
+:hardbreaks:
+:allow-uri-read: 
+:icons: font
+:imagesdir: ../media/
+
+
+[role="lead"]
+Beim Onboarding eines neuen Mandanten sollte ein globaler Namespace erstellt werden, damit der Mandant über einen eigenen Daemon, ein eigenes Schema und eine eigene VIP verfügt und zum Einhängen bereit ist, ohne andere Mandanten zu beeinträchtigen.
+
+.Über diese Aufgabe
+Jeder Mandanten Namespace ist von den Namespaces anderer Mandanten isoliert. Ein Mandant hat genau einen Namespace Root. Es ist nicht möglich, einen globalen Namespace auf einem Knoten zu erstellen, der bereits einem anderen Mandanten oder Deployment zugewiesen ist.
+
+.Bevor Sie beginnen
+* Sie benötigen einen konfigurierten ONTAP Datenserver-Cluster mit NDD Hosts, die über SSH erreichbar sind.
+* Sie benötigen einen verfügbaren Mandanten, der noch keinem Novus Data Director Deployment zugeordnet ist.
+* Sie benötigen den SSH-Benutzernamen und das Passwort für die NDD Hosts.
+
+
+.Schritte
+. Novus Data Director wird im Deploy Manager geöffnet.
+. Auszuwählen ist *Provision Novus Data Director*.
+. Auf der Seite *Konfigurieren* ist ein verfügbarer Mandant auszuwählen, oder mit *Mandant hinzufügen* ein neuer Mandant zu erstellen.
++
+Erforderlich sind die Mandanten- oder Namespace-ID, der Durchsatz und die ONTAP-Datenserverknoten-Zuordnung. Der Mandantenname muss im Cluster eindeutig sein.
+
+. Eingabe der Anzahl der Dateien.
+. Im Netzwerkmodus BGP erfolgt die Eingabe der Anycast VIP. Im Netzwerkmodus VLAN erfolgt die Eingabe der NDD VLAN ID.
+. In der *Site-Konfiguration* werden der Netzwerkmodus, die Knotengruppen und ihre NDD-Hosts, der Storage sowie der SSH-Benutzername und das Passwort festgelegt.
+. *Continue* ist auszuwählen.
++
+Die Seite überprüft Ihre Eingaben, bevor sie zu *Überprüfung* wechselt.
+
+. Auf der Seite *Review* erfolgt die Auswahl von *Provision Novus Data Director*.
+
+
+.Was kommt als Nächstes
+Der Mount wird dem Mandanten bereitgestellt, und der Client-Mount wird überprüft.
